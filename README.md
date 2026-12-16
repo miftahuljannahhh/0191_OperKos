@@ -36,4 +36,8 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 
 - **Setup Lingkungan** (`32cbb52`): Penambahan dependency (Retrofit, Gson, DataStore, Coil, Navigation Compose), izin internet, dan konfigurasi jaringan untuk HTTP lokal.
 - **Struktur Package MVVM** (`8fcbac6`): Pembuatan package `modeldata`, `apiservice`, `repositori`, `viewmodel`, `uicontroller`, dan `view`.
+- **Dokumentasi** (`5b833c3`): Penambahan README beserta progres mingguan.
+- **Model Data Autentikasi** (`9c3eaee`): Data class pengguna serta permintaan dan respons register, login, refresh token, dan logout.
+- **ApiService Autentikasi** (`a1daaca`): Interface Retrofit untuk endpoint register, login, refresh, logout, dan data pengguna saat ini.
+- **Penyimpanan Token JWT** (`f768ec9`): Penyimpanan access token, refresh token, dan peran pengguna dengan DataStore.
 
