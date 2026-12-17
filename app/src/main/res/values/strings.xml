@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">OperKos</string>
+
+    <!-- TAMBAHAN 1: judul layar -->
+    <string name="judul_login">Masuk</string>
+    <string name="judul_register">Daftar</string>
+    <string name="judul_beranda">Beranda</string>
 </resources>
