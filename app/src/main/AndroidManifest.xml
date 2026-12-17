@@ -5,7 +5,9 @@
     <!-- TAMBAHAN 1: izin internet -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- TAMBAHAN 1: kelas Application -->
     <application
+        android:name=".repositori.AplikasiOperKos"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
