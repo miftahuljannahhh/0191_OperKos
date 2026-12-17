@@ -1,8 +1,8 @@
 # OperKos
 
-**OperKos: Aplikasi Preloved Barang Kos Bekas untuk Mahasiswa**
+**OperKos: Aplikasi Preloved Barang Kos Bekas**
 
-Aplikasi Android untuk jual beli barang kos bekas (preloved) antar mahasiswa dan pengguna umum.
+Aplikasi Android untuk jual beli barang kos bekas (preloved) bagi pengguna umum.
 Project Akhir Pengembangan Aplikasi Mobile (PAM) 2026.
 
 ## 1. Identitas
@@ -12,7 +12,6 @@ Project Akhir Pengembangan Aplikasi Mobile (PAM) 2026.
 | Nama | Miftahul Jannah |
 | NIM | 20240140191 |
 | Kelas | C |
-| Universitas | Universitas Muhammadiyah Yogyakarta |
 
 ## 2. Repository
 
@@ -40,4 +39,7 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 - **Model Data Autentikasi** (`9c3eaee`): Data class pengguna serta permintaan dan respons register, login, refresh token, dan logout.
 - **ApiService Autentikasi** (`a1daaca`): Interface Retrofit untuk endpoint register, login, refresh, logout, dan data pengguna saat ini.
 - **Penyimpanan Token JWT** (`f768ec9`): Penyimpanan access token, refresh token, dan peran pengguna dengan DataStore.
-
+- **Interceptor & Refresh Token Otomatis** (`31f7f99`): Penempelan access token pada setiap permintaan dan permintaan token baru secara otomatis saat access token kedaluwarsa.
+- **Repositori Autentikasi** (`9c91988`): Repositori register, login, dan logout beserta penanganan galat jaringan dan galat per kolom dari server.
+- **ContainerApp & Kelas Application** (`1b1b3db`): Konfigurasi Retrofit dan OkHttp, serta kelas Application sebagai penyedia dependensi.
+- **Navigasi Dasar** (`ed27bda`): Rute Login, Register, dan Beranda dengan Navigation Compose, serta judul layar di `strings.xml`.
