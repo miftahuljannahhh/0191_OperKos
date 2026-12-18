@@ -1,8 +1,16 @@
 <resources>
     <string name="app_name">OperKos</string>
 
-    <!-- TAMBAHAN 1: judul layar -->
     <string name="judul_login">Masuk</string>
     <string name="judul_register">Daftar</string>
     <string name="judul_beranda">Beranda</string>
+
+    <!-- TAMBAHAN 1: teks layar Login -->
+    <string name="slogan_login">Jual beli barang kos bekas jadi lebih mudah</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="tombol_masuk">Masuk</string>
+    <string name="teks_belum_punya_akun">Belum punya akun? Daftar</string>
+    <string name="lihat_password">Tampilkan password</string>
+    <string name="sembunyikan_password">Sembunyikan password</string>
 </resources>

@@ -14,6 +14,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.operkos.uicontroller.route.DestinasiBeranda
 import com.example.operkos.uicontroller.route.DestinasiLogin
 import com.example.operkos.uicontroller.route.DestinasiRegister
+import com.example.operkos.view.HalamanLogin
 
 @Composable
 fun PetaNavigasi(
@@ -25,8 +26,17 @@ fun PetaNavigasi(
         startDestination = DestinasiLogin.route,
         modifier = modifier
     ) {
-        // Layar sementara. Diganti layar sungguhan pada hari-hari berikutnya.
-        composable(DestinasiLogin.route) { HalamanSementara(stringResource(DestinasiLogin.titleRes)) }
+        // UBAH 1: layar Login sungguhan
+        composable(DestinasiLogin.route) {
+            HalamanLogin(
+                onLoginBerhasil = {
+                    navController.navigate(DestinasiBeranda.route) {
+                        popUpTo(DestinasiLogin.route) { inclusive = true }
+                    }
+                },
+                onKeRegister = { navController.navigate(DestinasiRegister.route) }
+            )
+        }
         composable(DestinasiRegister.route) { HalamanSementara(stringResource(DestinasiRegister.titleRes)) }
         composable(DestinasiBeranda.route) { HalamanSementara(stringResource(DestinasiBeranda.titleRes)) }
     }
