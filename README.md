@@ -43,3 +43,9 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 - **Repositori Autentikasi** (`9c91988`): Repositori register, login, dan logout beserta penanganan galat jaringan dan galat per kolom dari server.
 - **ContainerApp & Kelas Application** (`1b1b3db`): Konfigurasi Retrofit dan OkHttp, serta kelas Application sebagai penyedia dependensi.
 - **Navigasi Dasar** (`ed27bda`): Rute Login, Register, dan Beranda dengan Navigation Compose, serta judul layar di `strings.xml`.
+- **Navigasi Dasar** (`ed27bda`): Rute Login, Register, dan Beranda dengan Navigation Compose, serta judul layar di `strings.xml`.
+- **ViewModel Login & PenyediaViewModel** (`16640e0`): Pengelolaan state dan validasi form login, serta factory penyedia ViewModel.
+- **ViewModel Register** (`53ef8be`): Validasi register sesuai SRS (semua kolom wajib, email valid, nomor HP 10-15 digit, password minimal 8 karakter, konfirmasi password sama).
+- **Layar Login** (`35745a7`): Halaman login dengan Jetpack Compose, komponen kolom isian yang dapat dipakai ulang, dan tampilan pesan galat dari server.
+- **Penyesuaian Target SDK** (`0e2e89f`): Penyesuaian targetSdk agar aplikasi dapat mengakses backend lokal dari emulator.
+- **Layar Register** (`c954139`): Halaman register dengan galat per kolom dari server dan kembali ke Login setelah berhasil.
