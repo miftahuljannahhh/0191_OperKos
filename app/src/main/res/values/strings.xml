@@ -13,4 +13,13 @@
     <string name="teks_belum_punya_akun">Belum punya akun? Daftar</string>
     <string name="lihat_password">Tampilkan password</string>
     <string name="sembunyikan_password">Sembunyikan password</string>
+
+    <!-- TAMBAHAN 2: teks layar Register -->
+    <string name="judul_buat_akun">Buat Akun</string>
+    <string name="label_nama">Nama</string>
+    <string name="label_no_hp">Nomor HP</string>
+    <string name="label_konfirmasi_password">Konfirmasi Password</string>
+    <string name="tombol_daftar">Daftar</string>
+    <string name="teks_sudah_punya_akun">Sudah punya akun? Masuk</string>
+    <string name="pesan_register_berhasil">Registrasi berhasil, silakan masuk</string>
 </resources>

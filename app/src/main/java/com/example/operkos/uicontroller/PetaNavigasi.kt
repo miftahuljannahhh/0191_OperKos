@@ -15,6 +15,7 @@ import com.example.operkos.uicontroller.route.DestinasiBeranda
 import com.example.operkos.uicontroller.route.DestinasiLogin
 import com.example.operkos.uicontroller.route.DestinasiRegister
 import com.example.operkos.view.HalamanLogin
+import com.example.operkos.view.HalamanRegister
 
 @Composable
 fun PetaNavigasi(
@@ -26,7 +27,6 @@ fun PetaNavigasi(
         startDestination = DestinasiLogin.route,
         modifier = modifier
     ) {
-        // UBAH 1: layar Login sungguhan
         composable(DestinasiLogin.route) {
             HalamanLogin(
                 onLoginBerhasil = {
@@ -37,7 +37,13 @@ fun PetaNavigasi(
                 onKeRegister = { navController.navigate(DestinasiRegister.route) }
             )
         }
-        composable(DestinasiRegister.route) { HalamanSementara(stringResource(DestinasiRegister.titleRes)) }
+        // UBAH 1: layar Register sungguhan, kembali ke Login setelah berhasil
+        composable(DestinasiRegister.route) {
+            HalamanRegister(
+                onRegisterBerhasil = { navController.popBackStack() },
+                onKeLogin = { navController.popBackStack() }
+            )
+        }
         composable(DestinasiBeranda.route) { HalamanSementara(stringResource(DestinasiBeranda.titleRes)) }
     }
 }
