@@ -22,4 +22,8 @@
     <string name="tombol_daftar">Daftar</string>
     <string name="teks_sudah_punya_akun">Sudah punya akun? Masuk</string>
     <string name="pesan_register_berhasil">Registrasi berhasil, silakan masuk</string>
+
+    <!-- TAMBAHAN 3: tombol keluar dan halaman sementara -->
+    <string name="tombol_keluar">Keluar</string>
+    <string name="teks_segera_hadir">Fitur ini sedang dikembangkan</string>
 </resources>

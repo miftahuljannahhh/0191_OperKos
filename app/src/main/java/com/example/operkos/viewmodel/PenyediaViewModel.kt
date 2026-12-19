@@ -9,8 +9,9 @@ import com.example.operkos.repositori.AplikasiOperKos
 object PenyediaViewModel {
     val Factory = viewModelFactory {
         initializer { LoginViewModel(aplikasiOperKos().container.repositoriAuth) }
-        // TAMBAHAN 1: ViewModel register
         initializer { RegisterViewModel(aplikasiOperKos().container.repositoriAuth) }
+        // TAMBAHAN 2: ViewModel sesi
+        initializer { SesiViewModel(aplikasiOperKos().container.repositoriAuth) }
     }
 }
 
