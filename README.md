@@ -49,3 +49,7 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 - **Layar Login** (`35745a7`): Halaman login dengan Jetpack Compose, komponen kolom isian yang dapat dipakai ulang, dan tampilan pesan galat dari server.
 - **Penyesuaian Target SDK** (`0e2e89f`): Penyesuaian targetSdk agar aplikasi dapat mengakses backend lokal dari emulator.
 - **Layar Register** (`c954139`): Halaman register dengan galat per kolom dari server dan kembali ke Login setelah berhasil.
+- **Masuk Otomatis & Sesi Habis** (`b1557a7`): Pengguna langsung masuk bila token masih tersimpan dan otomatis kembali ke Login bila refresh token gagal atau setelah keluar.
+- **Navigasi Bawah Sesuai Peran** (`d1f1ac0`): Bottom Navigation Client (Beranda, Barang Saya, Pesanan, Favorit, Profil) dan Admin (Kategori, Pengguna).
+- **Lapisan Data Profil** (`8ab1ca7`): Model, ApiService, dan repositori untuk melihat dan mengubah profil.
+- **Layar Profil & Keluar** (`e6764fa`): Halaman profil untuk mengubah nama dan nomor HP dengan validasi, serta tombol keluar dengan dialog konfirmasi.
