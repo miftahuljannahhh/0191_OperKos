@@ -1,0 +1,72 @@
+package com.example.operkos.uicontroller
+
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.operkos.uicontroller.route.DestinasiBarangSaya
+import com.example.operkos.uicontroller.route.DestinasiBeranda
+import com.example.operkos.uicontroller.route.DestinasiFavorit
+import com.example.operkos.uicontroller.route.DestinasiKategori
+import com.example.operkos.uicontroller.route.DestinasiPengguna
+import com.example.operkos.uicontroller.route.DestinasiPesanan
+import com.example.operkos.uicontroller.route.DestinasiProfil
+import com.example.operkos.view.HalamanSementara
+
+@Composable
+fun HalamanUtamaClient(
+    onKeluar: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val navController = rememberNavController()
+    Scaffold(
+        modifier = modifier,
+        bottomBar = { BarNavigasiBawah(navController = navController, menu = menuClient) },
+        contentWindowInsets = WindowInsets(0, 0, 0, 0)
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = DestinasiBeranda.route,
+            modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)
+        ) {
+            composable(DestinasiBeranda.route) { HalamanSementara(stringResource(DestinasiBeranda.titleRes)) }
+            composable(DestinasiBarangSaya.route) { HalamanSementara(stringResource(DestinasiBarangSaya.titleRes)) }
+            composable(DestinasiPesanan.route) { HalamanSementara(stringResource(DestinasiPesanan.titleRes)) }
+            composable(DestinasiFavorit.route) { HalamanSementara(stringResource(DestinasiFavorit.titleRes)) }
+            composable(DestinasiProfil.route) {
+                HalamanSementara(stringResource(DestinasiProfil.titleRes), onKeluar = onKeluar)
+            }
+        }
+    }
+}
+
+@Composable
+fun HalamanUtamaAdmin(
+    onKeluar: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val navController = rememberNavController()
+    Scaffold(
+        modifier = modifier,
+        bottomBar = { BarNavigasiBawah(navController = navController, menu = menuAdmin) },
+        contentWindowInsets = WindowInsets(0, 0, 0, 0)
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = DestinasiKategori.route,
+            modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)
+        ) {
+            composable(DestinasiKategori.route) { HalamanSementara(stringResource(DestinasiKategori.titleRes)) }
+            // SRS 4.1: logout Admin ada di halaman Pengguna
+            composable(DestinasiPengguna.route) {
+                HalamanSementara(stringResource(DestinasiPengguna.titleRes), onKeluar = onKeluar)
+            }
+        }
+    }
+}

@@ -26,4 +26,12 @@
     <!-- TAMBAHAN 3: tombol keluar dan halaman sementara -->
     <string name="tombol_keluar">Keluar</string>
     <string name="teks_segera_hadir">Fitur ini sedang dikembangkan</string>
+
+    <!-- TAMBAHAN 4: menu navigasi bawah -->
+    <string name="judul_barang_saya">Barang Saya</string>
+    <string name="judul_pesanan">Pesanan</string>
+    <string name="judul_favorit">Favorit</string>
+    <string name="judul_profil">Profil</string>
+    <string name="judul_kategori">Kategori</string>
+    <string name="judul_pengguna">Pengguna</string>
 </resources>

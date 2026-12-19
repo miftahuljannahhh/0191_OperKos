@@ -12,7 +12,40 @@ object DestinasiRegister : DestinasiNavigasi {
     override val titleRes = R.string.judul_register
 }
 
+// ===== Menu Client =====
 object DestinasiBeranda : DestinasiNavigasi {
     override val route = "beranda"
     override val titleRes = R.string.judul_beranda
+}
+
+// TAMBAHAN 1: destinasi menu bawah Client
+object DestinasiBarangSaya : DestinasiNavigasi {
+    override val route = "barang_saya"
+    override val titleRes = R.string.judul_barang_saya
+}
+
+object DestinasiPesanan : DestinasiNavigasi {
+    override val route = "pesanan"
+    override val titleRes = R.string.judul_pesanan
+}
+
+object DestinasiFavorit : DestinasiNavigasi {
+    override val route = "favorit"
+    override val titleRes = R.string.judul_favorit
+}
+
+object DestinasiProfil : DestinasiNavigasi {
+    override val route = "profil"
+    override val titleRes = R.string.judul_profil
+}
+
+// TAMBAHAN 2: destinasi menu bawah Admin
+object DestinasiKategori : DestinasiNavigasi {
+    override val route = "kategori"
+    override val titleRes = R.string.judul_kategori
+}
+
+object DestinasiPengguna : DestinasiNavigasi {
+    override val route = "pengguna"
+    override val titleRes = R.string.judul_pengguna
 }
