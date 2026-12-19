@@ -10,8 +10,9 @@ object PenyediaViewModel {
     val Factory = viewModelFactory {
         initializer { LoginViewModel(aplikasiOperKos().container.repositoriAuth) }
         initializer { RegisterViewModel(aplikasiOperKos().container.repositoriAuth) }
-        // TAMBAHAN 2: ViewModel sesi
         initializer { SesiViewModel(aplikasiOperKos().container.repositoriAuth) }
+        // TAMBAHAN 3: ViewModel profil
+        initializer { ProfilViewModel(aplikasiOperKos().container.repositoriProfil) }
     }
 }
 

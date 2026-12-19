@@ -17,6 +17,7 @@ import com.example.operkos.uicontroller.route.DestinasiKategori
 import com.example.operkos.uicontroller.route.DestinasiPengguna
 import com.example.operkos.uicontroller.route.DestinasiPesanan
 import com.example.operkos.uicontroller.route.DestinasiProfil
+import com.example.operkos.view.HalamanProfil
 import com.example.operkos.view.HalamanSementara
 
 @Composable
@@ -39,8 +40,9 @@ fun HalamanUtamaClient(
             composable(DestinasiBarangSaya.route) { HalamanSementara(stringResource(DestinasiBarangSaya.titleRes)) }
             composable(DestinasiPesanan.route) { HalamanSementara(stringResource(DestinasiPesanan.titleRes)) }
             composable(DestinasiFavorit.route) { HalamanSementara(stringResource(DestinasiFavorit.titleRes)) }
+            // UBAH 1: halaman Profil sungguhan
             composable(DestinasiProfil.route) {
-                HalamanSementara(stringResource(DestinasiProfil.titleRes), onKeluar = onKeluar)
+                HalamanProfil(onKeluar = onKeluar)
             }
         }
     }
