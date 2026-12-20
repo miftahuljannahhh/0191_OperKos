@@ -17,6 +17,7 @@ import com.example.operkos.uicontroller.route.DestinasiKategori
 import com.example.operkos.uicontroller.route.DestinasiPengguna
 import com.example.operkos.uicontroller.route.DestinasiPesanan
 import com.example.operkos.uicontroller.route.DestinasiProfil
+import com.example.operkos.view.HalamanBeranda
 import com.example.operkos.view.HalamanKategori
 import com.example.operkos.view.HalamanProfil
 import com.example.operkos.view.HalamanSementara
@@ -37,7 +38,8 @@ fun HalamanUtamaClient(
             startDestination = DestinasiBeranda.route,
             modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)
         ) {
-            composable(DestinasiBeranda.route) { HalamanSementara(stringResource(DestinasiBeranda.titleRes)) }
+            // UBAH 3: halaman Beranda (Katalog). Detail barang dibuat besok.
+            composable(DestinasiBeranda.route) { HalamanBeranda(onKlikBarang = {}) }
             composable(DestinasiBarangSaya.route) { HalamanSementara(stringResource(DestinasiBarangSaya.titleRes)) }
             composable(DestinasiPesanan.route) { HalamanSementara(stringResource(DestinasiPesanan.titleRes)) }
             composable(DestinasiFavorit.route) { HalamanSementara(stringResource(DestinasiFavorit.titleRes)) }

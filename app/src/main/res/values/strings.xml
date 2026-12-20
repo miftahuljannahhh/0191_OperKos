@@ -54,4 +54,10 @@
     <string name="ubah_kategori">Ubah Kategori</string>
     <string name="label_nama_kategori">Nama Kategori</string>
     <string name="konfirmasi_hapus_kategori">Kategori "%1$s" akan dihapus. Kategori yang masih dipakai barang tidak dapat dihapus.</string>
+
+    <!-- TAMBAHAN 7: layar Beranda (Katalog) -->
+    <string name="cari_barang">Cari barang</string>
+    <string name="semua_kategori">Semua</string>
+    <string name="katalog_kosong">Belum ada barang yang tersedia</string>
+    <string name="dijual_oleh">Dijual oleh %1$s</string>
 </resources>
