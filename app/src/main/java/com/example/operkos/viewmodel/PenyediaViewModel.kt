@@ -12,8 +12,14 @@ object PenyediaViewModel {
         initializer { RegisterViewModel(aplikasiOperKos().container.repositoriAuth) }
         initializer { SesiViewModel(aplikasiOperKos().container.repositoriAuth) }
         initializer { ProfilViewModel(aplikasiOperKos().container.repositoriProfil) }
-        // TAMBAHAN 4: ViewModel kategori
         initializer { KategoriViewModel(aplikasiOperKos().container.repositoriKategori) }
+        // TAMBAHAN 5: ViewModel katalog
+        initializer {
+            KatalogViewModel(
+                aplikasiOperKos().container.repositoriBarang,
+                aplikasiOperKos().container.repositoriKategori
+            )
+        }
     }
 }
 
