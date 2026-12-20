@@ -16,7 +16,7 @@ Project Akhir Pengembangan Aplikasi Mobile (PAM) 2026.
 ## 2. Repository
 
 - Android: https://github.com/miftahuljannahhh/0191_OperKos
-- Backend: https://github.com/miftahuljannahhh/0191_OperKosAPI
+- Backend: https://github.com/miftahuljannahhh/0191_API_OperKos
 
 ## 3. Teknologi
 
