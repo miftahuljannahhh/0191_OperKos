@@ -53,3 +53,9 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 - **Navigasi Bawah Sesuai Peran** (`d1f1ac0`): Bottom Navigation Client (Beranda, Barang Saya, Pesanan, Favorit, Profil) dan Admin (Kategori, Pengguna).
 - **Lapisan Data Profil** (`8ab1ca7`): Model, ApiService, dan repositori untuk melihat dan mengubah profil.
 - **Layar Profil & Keluar** (`e6764fa`): Halaman profil untuk mengubah nama dan nomor HP dengan validasi, serta tombol keluar dengan dialog konfirmasi.
+- **Lapisan Data Kategori** (`57ff71a`): Model, ApiService, dan repositori untuk lihat, cari, tambah, ubah, dan hapus kategori.
+- **ViewModel Kategori** (`c4d736d`): Pengelolaan daftar, pencarian, form tambah/ubah dengan validasi nama 3-50 karakter, dan konfirmasi hapus.
+- **Layar Kategori (CRUDS Admin)** (`db8c69f`): Halaman kategori dengan pencarian, dialog form, dialog konfirmasi hapus, serta tampilan memuat, gagal, dan data kosong.
+- **Lapisan Data Barang** (`0eae3b4`): Model, ApiService, dan repositori untuk katalog, barang saya, dan detail barang.
+- **ViewModel Katalog** (`4af7b4b`): Pengelolaan katalog barang dengan pencarian kata kunci dan filter kategori.
+- **Layar Katalog Barang** (`65ddaf0`): Halaman Beranda berisi barang tersedia milik pengguna lain dengan foto (AsyncImage), harga, kategori, dan kondisi.
