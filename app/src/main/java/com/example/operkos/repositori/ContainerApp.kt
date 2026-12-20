@@ -4,6 +4,7 @@ import android.content.Context
 import com.example.operkos.apiservice.AuthenticatorRefresh
 import com.example.operkos.apiservice.InterceptorToken
 import com.example.operkos.apiservice.ServiceApiAuth
+import com.example.operkos.apiservice.ServiceApiBarang
 import com.example.operkos.apiservice.ServiceApiKategori
 import com.example.operkos.apiservice.ServiceApiProfil
 import okhttp3.OkHttpClient
@@ -18,8 +19,9 @@ interface ContainerApp {
     val penyimpanToken: PenyimpanToken
     val repositoriAuth: RepositoriAuth
     val repositoriProfil: RepositoriProfil
-    // TAMBAHAN 4: repositori kategori
     val repositoriKategori: RepositoriKategori
+    // TAMBAHAN 7: repositori barang
+    val repositoriBarang: RepositoriBarang
 }
 
 class DefaultContainerApp(context: Context) : ContainerApp {
@@ -41,9 +43,10 @@ class DefaultContainerApp(context: Context) : ContainerApp {
 
     private val serviceAuth: ServiceApiAuth by lazy { retrofit.create(ServiceApiAuth::class.java) }
     private val serviceProfil: ServiceApiProfil by lazy { retrofit.create(ServiceApiProfil::class.java) }
-
-    // TAMBAHAN 5: service kategori
     private val serviceKategori: ServiceApiKategori by lazy { retrofit.create(ServiceApiKategori::class.java) }
+
+    // TAMBAHAN 8: service barang
+    private val serviceBarang: ServiceApiBarang by lazy { retrofit.create(ServiceApiBarang::class.java) }
 
     override val repositoriAuth: RepositoriAuth by lazy {
         JaringanRepositoriAuth(serviceAuth, penyimpanToken)
@@ -53,8 +56,12 @@ class DefaultContainerApp(context: Context) : ContainerApp {
         JaringanRepositoriProfil(serviceProfil)
     }
 
-    // TAMBAHAN 6: repositori kategori
     override val repositoriKategori: RepositoriKategori by lazy {
         JaringanRepositoriKategori(serviceKategori)
+    }
+
+    // TAMBAHAN 9: repositori barang
+    override val repositoriBarang: RepositoriBarang by lazy {
+        JaringanRepositoriBarang(serviceBarang)
     }
 }
