@@ -42,4 +42,16 @@
     <string name="tombol_batal">Batal</string>
     <string name="konfirmasi_keluar_judul">Keluar dari akun?</string>
     <string name="konfirmasi_keluar_isi">Anda perlu masuk kembali untuk menggunakan aplikasi.</string>
+
+    <!-- TAMBAHAN 6: komponen umum dan layar Kategori -->
+    <string name="hapus_pencarian">Hapus pencarian</string>
+    <string name="ubah">Ubah</string>
+    <string name="hapus">Hapus</string>
+    <string name="konfirmasi_hapus_judul">Hapus data?</string>
+    <string name="cari_kategori">Cari kategori</string>
+    <string name="kategori_kosong">Kategori tidak ditemukan</string>
+    <string name="tambah_kategori">Tambah Kategori</string>
+    <string name="ubah_kategori">Ubah Kategori</string>
+    <string name="label_nama_kategori">Nama Kategori</string>
+    <string name="konfirmasi_hapus_kategori">Kategori "%1$s" akan dihapus. Kategori yang masih dipakai barang tidak dapat dihapus.</string>
 </resources>

@@ -17,6 +17,7 @@ import com.example.operkos.uicontroller.route.DestinasiKategori
 import com.example.operkos.uicontroller.route.DestinasiPengguna
 import com.example.operkos.uicontroller.route.DestinasiPesanan
 import com.example.operkos.uicontroller.route.DestinasiProfil
+import com.example.operkos.view.HalamanKategori
 import com.example.operkos.view.HalamanProfil
 import com.example.operkos.view.HalamanSementara
 
@@ -64,7 +65,8 @@ fun HalamanUtamaAdmin(
             startDestination = DestinasiKategori.route,
             modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)
         ) {
-            composable(DestinasiKategori.route) { HalamanSementara(stringResource(DestinasiKategori.titleRes)) }
+            // UBAH 2: halaman Kategori sungguhan
+            composable(DestinasiKategori.route) { HalamanKategori() }
             // SRS 4.1: logout Admin ada di halaman Pengguna
             composable(DestinasiPengguna.route) {
                 HalamanSementara(stringResource(DestinasiPengguna.titleRes), onKeluar = onKeluar)
