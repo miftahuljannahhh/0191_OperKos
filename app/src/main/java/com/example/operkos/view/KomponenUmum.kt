@@ -23,6 +23,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,17 +33,30 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import com.example.operkos.R
 
-// Bilah atas yang dipakai di semua halaman. Ikon Keluar tampil bila onKeluar diisi.
+// Bilah atas yang dipakai di semua halaman.
+// Ikon Keluar tampil bila onKeluar diisi, tombol kembali tampil bila onKembali diisi.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OperKosTopAppBar(
     judul: String,
     modifier: Modifier = Modifier,
-    onKeluar: (() -> Unit)? = null
+    onKeluar: (() -> Unit)? = null,
+    // TAMBAHAN 3: tombol kembali, misalnya di halaman form
+    onKembali: (() -> Unit)? = null
 ) {
     TopAppBar(
         title = { Text(judul) },
         modifier = modifier,
+        navigationIcon = {
+            if (onKembali != null) {
+                IconButton(onClick = onKembali) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.kembali)
+                    )
+                }
+            }
+        },
         actions = {
             if (onKeluar != null) {
                 IconButton(onClick = onKeluar) {

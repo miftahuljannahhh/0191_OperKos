@@ -7,18 +7,22 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.operkos.uicontroller.route.DestinasiBarangSaya
 import com.example.operkos.uicontroller.route.DestinasiBeranda
 import com.example.operkos.uicontroller.route.DestinasiFavorit
+import com.example.operkos.uicontroller.route.DestinasiFormBarang
 import com.example.operkos.uicontroller.route.DestinasiKategori
 import com.example.operkos.uicontroller.route.DestinasiPengguna
 import com.example.operkos.uicontroller.route.DestinasiPesanan
 import com.example.operkos.uicontroller.route.DestinasiProfil
 import com.example.operkos.view.HalamanBarangSaya
 import com.example.operkos.view.HalamanBeranda
+import com.example.operkos.view.HalamanFormBarang
 import com.example.operkos.view.HalamanKategori
 import com.example.operkos.view.HalamanProfil
 import com.example.operkos.view.HalamanSementara
@@ -40,13 +44,25 @@ fun HalamanUtamaClient(
             modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)
         ) {
             composable(DestinasiBeranda.route) { HalamanBeranda(onKlikBarang = {}) }
-            // UBAH 4: halaman Barang Saya. Tombol tambah dan ubah disambungkan di langkah berikutnya.
+            // UBAH 4: tombol tambah dan ubah membuka form barang
             composable(DestinasiBarangSaya.route) {
                 HalamanBarangSaya(
-                    onTambah = {},
-                    onUbah = {},
+                    onTambah = { navController.navigate(DestinasiFormBarang.rute()) },
+                    onUbah = { id -> navController.navigate(DestinasiFormBarang.rute(id)) },
                     onKlikBarang = {}
                 )
+            }
+            // TAMBAHAN 1: form tambah/ubah barang
+            composable(
+                route = DestinasiFormBarang.routeWithArgs,
+                arguments = listOf(
+                    navArgument(DestinasiFormBarang.idBarangArg) {
+                        type = NavType.IntType
+                        defaultValue = 0
+                    }
+                )
+            ) {
+                HalamanFormBarang(onKembali = { navController.navigateUp() })
             }
             composable(DestinasiPesanan.route) { HalamanSementara(stringResource(DestinasiPesanan.titleRes)) }
             composable(DestinasiFavorit.route) { HalamanSementara(stringResource(DestinasiFavorit.titleRes)) }

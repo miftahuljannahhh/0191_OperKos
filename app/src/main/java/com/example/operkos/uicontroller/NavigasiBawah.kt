@@ -55,6 +55,8 @@ fun BarNavigasiBawah(
 ) {
     val entri by navController.currentBackStackEntryAsState()
     val ruteSekarang = entri?.destination?.route
+    // TAMBAHAN 1: menu bawah hanya tampil di halaman menu, disembunyikan di halaman form
+    if (ruteSekarang != null && menu.none { it.destinasi.route == ruteSekarang }) return
 
     NavigationBar {
         menu.forEach { item ->

@@ -68,4 +68,20 @@
     <string name="barang_saya_kosong">Belum ada barang. Tekan + untuk menambah barang.</string>
     <string name="konfirmasi_hapus_barang">Barang "%1$s" akan dihapus. Barang yang masih memiliki pesanan Diajukan atau Disetujui tidak dapat dihapus.</string>
 
+    <!-- TAMBAHAN 9: form tambah/ubah barang -->
+    <string name="kembali">Kembali</string>
+    <string name="label_judul">Judul</string>
+    <string name="label_harga">Harga (Rp)</string>
+    <string name="label_kategori">Kategori</string>
+    <string name="label_kondisi">Kondisi</string>
+    <string name="label_deskripsi">Deskripsi</string>
+    <string name="tombol_pilih_foto">Pilih Foto dari Galeri</string>
+    <string name="tombol_ganti_foto">Ganti Foto</string>
+    <string name="foto_belum_dipilih">Belum ada foto</string>
+    <string name="pratinjau_foto">Pratinjau foto barang</string>
+    <string name="info_foto">Foto JPG atau PNG, maksimal 2 MB</string>
+    <string name="konfirmasi_ubah_judul">Simpan perubahan?</string>
+    <string name="konfirmasi_ubah_barang">Data barang akan diperbarui sesuai isian form.</string>
+    <string name="pesan_barang_ditambahkan">Barang berhasil ditambahkan</string>
+    <string name="pesan_barang_diperbarui">Barang berhasil diperbarui</string>
 </resources>
