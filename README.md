@@ -59,3 +59,8 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 - **Lapisan Data Barang** (`0eae3b4`): Model, ApiService, dan repositori untuk katalog, barang saya, dan detail barang.
 - **ViewModel Katalog** (`4af7b4b`): Pengelolaan katalog barang dengan pencarian kata kunci dan filter kategori.
 - **Layar Katalog Barang** (`65ddaf0`): Halaman Beranda berisi barang tersedia milik pengguna lain dengan foto (AsyncImage), harga, kategori, dan kondisi.
+- **Penyesuaian Model Barang dengan SRS** (`c0f8575`): Harga bertipe desimal sesuai RAT dan Barang Saya memakai `GET /api/barang?tipe=saya` sesuai tabel endpoint SRS.
+- **Lapisan Data Tambah, Ubah, Hapus Barang** (`9ef884f`, `1aa8c57`): Pengiriman data dan foto barang secara multipart serta penyalinan foto ke penyimpanan internal sebelum diunggah.
+- **Layar Barang Saya** (`e91ddf8`): Daftar seluruh barang milik sendiri beserta status, pencarian, tombol ubah, dan hapus dengan dialog konfirmasi.
+- **ViewModel Form Barang** (`8cba765`): Validasi judul, harga, kategori, kondisi, deskripsi, dan foto, serta konfirmasi sebelum menyimpan perubahan.
+- **Halaman Form Tambah & Ubah Barang** (`c4ab27e`): Pemilihan foto dari galeri tanpa kamera, pratinjau dari salinan foto, pilihan kategori dan kondisi, serta penyembunyian menu bawah di halaman form.
