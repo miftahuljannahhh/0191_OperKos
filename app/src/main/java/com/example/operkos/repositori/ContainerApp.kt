@@ -20,13 +20,17 @@ interface ContainerApp {
     val repositoriAuth: RepositoriAuth
     val repositoriProfil: RepositoriProfil
     val repositoriKategori: RepositoriKategori
-    // TAMBAHAN 7: repositori barang
     val repositoriBarang: RepositoriBarang
+    // TAMBAHAN 10: penyimpan salinan foto (REQ-FILE-01)
+    val penyimpanFoto: PenyimpanFoto
 }
 
 class DefaultContainerApp(context: Context) : ContainerApp {
 
     override val penyimpanToken = PenyimpanToken(context)
+
+    // TAMBAHAN 11: penyimpan salinan foto
+    override val penyimpanFoto = PenyimpanFoto(context)
 
     private val klien: OkHttpClient = OkHttpClient.Builder()
         .addInterceptor(InterceptorToken(penyimpanToken))
@@ -44,8 +48,6 @@ class DefaultContainerApp(context: Context) : ContainerApp {
     private val serviceAuth: ServiceApiAuth by lazy { retrofit.create(ServiceApiAuth::class.java) }
     private val serviceProfil: ServiceApiProfil by lazy { retrofit.create(ServiceApiProfil::class.java) }
     private val serviceKategori: ServiceApiKategori by lazy { retrofit.create(ServiceApiKategori::class.java) }
-
-    // TAMBAHAN 8: service barang
     private val serviceBarang: ServiceApiBarang by lazy { retrofit.create(ServiceApiBarang::class.java) }
 
     override val repositoriAuth: RepositoriAuth by lazy {
@@ -60,7 +62,6 @@ class DefaultContainerApp(context: Context) : ContainerApp {
         JaringanRepositoriKategori(serviceKategori)
     }
 
-    // TAMBAHAN 9: repositori barang
     override val repositoriBarang: RepositoriBarang by lazy {
         JaringanRepositoriBarang(serviceBarang)
     }
