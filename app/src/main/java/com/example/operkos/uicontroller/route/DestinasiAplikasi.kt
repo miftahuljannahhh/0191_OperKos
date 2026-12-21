@@ -49,3 +49,12 @@ object DestinasiPengguna : DestinasiNavigasi {
     override val route = "pengguna"
     override val titleRes = R.string.judul_pengguna
 }
+
+// TAMBAHAN 3: form tambah/ubah barang. idBarang 0 = tambah, lebih dari 0 = ubah
+object DestinasiFormBarang : DestinasiNavigasi {
+    override val route = "form_barang"
+    override val titleRes = R.string.judul_tambah_barang
+    const val idBarangArg = "idBarang"
+    val routeWithArgs = "$route?$idBarangArg={$idBarangArg}"
+    fun rute(idBarang: Int = 0) = "$route?$idBarangArg=$idBarang"
+}

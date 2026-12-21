@@ -1,6 +1,7 @@
 package com.example.operkos.viewmodel
 
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -19,8 +20,16 @@ object PenyediaViewModel {
                 aplikasiOperKos().container.repositoriKategori
             )
         }
-        // TAMBAHAN 6: ViewModel Barang Saya
         initializer { BarangSayaViewModel(aplikasiOperKos().container.repositoriBarang) }
+        // TAMBAHAN 7: ViewModel form barang (idBarang diambil dari argumen navigasi)
+        initializer {
+            FormBarangViewModel(
+                createSavedStateHandle(),
+                aplikasiOperKos().container.repositoriBarang,
+                aplikasiOperKos().container.repositoriKategori,
+                aplikasiOperKos().container.penyimpanFoto
+            )
+        }
     }
 }
 
