@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 data class Barang(
     val id: Int,
     val judul: String,
-    val harga: Long,
+    val harga: Double,
     val kondisi: String,
     val deskripsi: String,
     @SerializedName("foto_url") val fotoUrl: String?,

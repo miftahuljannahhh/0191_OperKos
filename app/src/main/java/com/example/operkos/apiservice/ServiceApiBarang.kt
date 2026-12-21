@@ -15,9 +15,10 @@ interface ServiceApiBarang {
         @Query("kategori_id") kategoriId: Int?
     ): Response<List<Barang>>
 
-    // Barang Saya: semua barang milik sendiri
-    @GET("api/barang/saya")
+    // UBAH 1: Barang Saya memakai GET /api/barang?tipe=saya (tabel endpoint SRS 4.3)
+    @GET("api/barang")
     suspend fun barangSaya(
+        @Query("tipe") tipe: String,
         @Query("search") search: String?,
         @Query("kategori_id") kategoriId: Int?
     ): Response<List<Barang>>

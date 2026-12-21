@@ -17,8 +17,9 @@ class JaringanRepositoriBarang(
     override suspend fun katalog(kataKunci: String, kategoriId: Int?): HasilApi<List<Barang>> =
         panggilApi { service.katalog(kataKunci.ifBlank { null }, kategoriId) }
 
+    // UBAH 1: kirim tipe=saya
     override suspend fun barangSaya(kataKunci: String, kategoriId: Int?): HasilApi<List<Barang>> =
-        panggilApi { service.barangSaya(kataKunci.ifBlank { null }, kategoriId) }
+        panggilApi { service.barangSaya("saya", kataKunci.ifBlank { null }, kategoriId) }
 
     override suspend fun detail(id: Int): HasilApi<Barang> =
         panggilApi { service.detail(id) }
