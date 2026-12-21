@@ -60,4 +60,12 @@
     <string name="semua_kategori">Semua</string>
     <string name="katalog_kosong">Belum ada barang yang tersedia</string>
     <string name="dijual_oleh">Dijual oleh %1$s</string>
+
+    <!-- TAMBAHAN 8: layar Barang Saya -->
+    <string name="judul_tambah_barang">Tambah Barang</string>
+    <string name="judul_ubah_barang">Ubah Barang</string>
+    <string name="cari_barang_saya">Cari barang saya</string>
+    <string name="barang_saya_kosong">Belum ada barang. Tekan + untuk menambah barang.</string>
+    <string name="konfirmasi_hapus_barang">Barang "%1$s" akan dihapus. Barang yang masih memiliki pesanan Diajukan atau Disetujui tidak dapat dihapus.</string>
+
 </resources>

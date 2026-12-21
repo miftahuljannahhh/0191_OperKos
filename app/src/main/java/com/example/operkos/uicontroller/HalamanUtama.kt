@@ -17,6 +17,7 @@ import com.example.operkos.uicontroller.route.DestinasiKategori
 import com.example.operkos.uicontroller.route.DestinasiPengguna
 import com.example.operkos.uicontroller.route.DestinasiPesanan
 import com.example.operkos.uicontroller.route.DestinasiProfil
+import com.example.operkos.view.HalamanBarangSaya
 import com.example.operkos.view.HalamanBeranda
 import com.example.operkos.view.HalamanKategori
 import com.example.operkos.view.HalamanProfil
@@ -38,12 +39,17 @@ fun HalamanUtamaClient(
             startDestination = DestinasiBeranda.route,
             modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)
         ) {
-            // UBAH 3: halaman Beranda (Katalog). Detail barang dibuat besok.
             composable(DestinasiBeranda.route) { HalamanBeranda(onKlikBarang = {}) }
-            composable(DestinasiBarangSaya.route) { HalamanSementara(stringResource(DestinasiBarangSaya.titleRes)) }
+            // UBAH 4: halaman Barang Saya. Tombol tambah dan ubah disambungkan di langkah berikutnya.
+            composable(DestinasiBarangSaya.route) {
+                HalamanBarangSaya(
+                    onTambah = {},
+                    onUbah = {},
+                    onKlikBarang = {}
+                )
+            }
             composable(DestinasiPesanan.route) { HalamanSementara(stringResource(DestinasiPesanan.titleRes)) }
             composable(DestinasiFavorit.route) { HalamanSementara(stringResource(DestinasiFavorit.titleRes)) }
-            // UBAH 1: halaman Profil sungguhan
             composable(DestinasiProfil.route) {
                 HalamanProfil(onKeluar = onKeluar)
             }
@@ -67,7 +73,6 @@ fun HalamanUtamaAdmin(
             startDestination = DestinasiKategori.route,
             modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)
         ) {
-            // UBAH 2: halaman Kategori sungguhan
             composable(DestinasiKategori.route) { HalamanKategori() }
             // SRS 4.1: logout Admin ada di halaman Pengguna
             composable(DestinasiPengguna.route) {
