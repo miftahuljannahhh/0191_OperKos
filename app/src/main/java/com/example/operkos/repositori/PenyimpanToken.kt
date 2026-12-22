@@ -29,6 +29,10 @@ class PenyimpanToken(private val context: Context) {
     suspend fun ambilAccessToken(): String? = context.dataStoreSesi.data.first()[Kunci.ACCESS]
     suspend fun ambilRefreshToken(): String? = context.dataStoreSesi.data.first()[Kunci.REFRESH]
 
+    // TAMBAHAN 1: id pengguna yang sedang masuk, misalnya untuk menyembunyikan
+    // tombol Pesan pada barang milik sendiri (REQ-BRG-04)
+    suspend fun ambilIdPengguna(): Int? = context.dataStoreSesi.data.first()[Kunci.ID]
+
     // Dipanggil setelah login berhasil
     suspend fun simpanSesi(accessToken: String, refreshToken: String, pengguna: Pengguna) {
         context.dataStoreSesi.edit {

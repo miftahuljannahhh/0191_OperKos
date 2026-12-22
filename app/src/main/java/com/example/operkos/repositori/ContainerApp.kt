@@ -6,6 +6,7 @@ import com.example.operkos.apiservice.InterceptorToken
 import com.example.operkos.apiservice.ServiceApiAuth
 import com.example.operkos.apiservice.ServiceApiBarang
 import com.example.operkos.apiservice.ServiceApiKategori
+import com.example.operkos.apiservice.ServiceApiPesanan
 import com.example.operkos.apiservice.ServiceApiProfil
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -21,15 +22,15 @@ interface ContainerApp {
     val repositoriProfil: RepositoriProfil
     val repositoriKategori: RepositoriKategori
     val repositoriBarang: RepositoriBarang
-    // TAMBAHAN 10: penyimpan salinan foto (REQ-FILE-01)
     val penyimpanFoto: PenyimpanFoto
+    // TAMBAHAN 12: repositori pesanan
+    val repositoriPesanan: RepositoriPesanan
 }
 
 class DefaultContainerApp(context: Context) : ContainerApp {
 
     override val penyimpanToken = PenyimpanToken(context)
 
-    // TAMBAHAN 11: penyimpan salinan foto
     override val penyimpanFoto = PenyimpanFoto(context)
 
     private val klien: OkHttpClient = OkHttpClient.Builder()
@@ -50,6 +51,9 @@ class DefaultContainerApp(context: Context) : ContainerApp {
     private val serviceKategori: ServiceApiKategori by lazy { retrofit.create(ServiceApiKategori::class.java) }
     private val serviceBarang: ServiceApiBarang by lazy { retrofit.create(ServiceApiBarang::class.java) }
 
+    // TAMBAHAN 13: service pesanan
+    private val servicePesanan: ServiceApiPesanan by lazy { retrofit.create(ServiceApiPesanan::class.java) }
+
     override val repositoriAuth: RepositoriAuth by lazy {
         JaringanRepositoriAuth(serviceAuth, penyimpanToken)
     }
@@ -64,5 +68,10 @@ class DefaultContainerApp(context: Context) : ContainerApp {
 
     override val repositoriBarang: RepositoriBarang by lazy {
         JaringanRepositoriBarang(serviceBarang)
+    }
+
+    // TAMBAHAN 14: repositori pesanan
+    override val repositoriPesanan: RepositoriPesanan by lazy {
+        JaringanRepositoriPesanan(servicePesanan)
     }
 }
