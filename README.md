@@ -64,3 +64,10 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 - **Layar Barang Saya** (`e91ddf8`): Daftar seluruh barang milik sendiri beserta status, pencarian, tombol ubah, dan hapus dengan dialog konfirmasi.
 - **ViewModel Form Barang** (`8cba765`): Validasi judul, harga, kategori, kondisi, deskripsi, dan foto, serta konfirmasi sebelum menyimpan perubahan.
 - **Halaman Form Tambah & Ubah Barang** (`c4ab27e`): Pemilihan foto dari galeri tanpa kamera, pratinjau dari salinan foto, pilihan kategori dan kondisi, serta penyembunyian menu bawah di halaman form.
+
+
+### 🗓️ Minggu 2 (22 Desember 2026 - 28 Desember 2026)
+
+- **Lapisan Data Pesanan** (`debd88c`): Model, ApiService, dan repositori untuk membuat, melihat, mengubah status, dan menghapus pesanan.
+- **Detail Barang & Ajukan Pesanan** (`a3d55c8`): Halaman detail barang (foto, harga, kategori, kondisi, penjual, status), tombol Pesan yang disembunyikan untuk barang sendiri, dan dialog catatan pesanan maksimal 300 karakter.
+- **Halaman Pesanan** (`fc46443`): Tab Pesanan Saya dan Pesanan Masuk, pencarian nama barang, saring status, serta keterangan pembayaran di luar aplikasi.
