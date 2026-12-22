@@ -26,6 +26,7 @@ import com.example.operkos.view.HalamanBeranda
 import com.example.operkos.view.HalamanDetailBarang
 import com.example.operkos.view.HalamanFormBarang
 import com.example.operkos.view.HalamanKategori
+import com.example.operkos.view.HalamanPesanan
 import com.example.operkos.view.HalamanProfil
 import com.example.operkos.view.HalamanSementara
 
@@ -45,7 +46,6 @@ fun HalamanUtamaClient(
             startDestination = DestinasiBeranda.route,
             modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)
         ) {
-            // UBAH 5: klik barang di katalog membuka detail barang
             composable(DestinasiBeranda.route) {
                 HalamanBeranda(
                     onKlikBarang = { id -> navController.navigate(DestinasiDetailBarang.rute(id)) }
@@ -55,7 +55,6 @@ fun HalamanUtamaClient(
                 HalamanBarangSaya(
                     onTambah = { navController.navigate(DestinasiFormBarang.rute()) },
                     onUbah = { id -> navController.navigate(DestinasiFormBarang.rute(id)) },
-                    // UBAH 6: klik barang di Barang Saya juga membuka detail barang
                     onKlikBarang = { id -> navController.navigate(DestinasiDetailBarang.rute(id)) }
                 )
             }
@@ -70,7 +69,6 @@ fun HalamanUtamaClient(
             ) {
                 HalamanFormBarang(onKembali = { navController.navigateUp() })
             }
-            // TAMBAHAN 2: detail barang
             composable(
                 route = DestinasiDetailBarang.routeWithArgs,
                 arguments = listOf(
@@ -79,7 +77,10 @@ fun HalamanUtamaClient(
             ) {
                 HalamanDetailBarang(onKembali = { navController.navigateUp() })
             }
-            composable(DestinasiPesanan.route) { HalamanSementara(stringResource(DestinasiPesanan.titleRes)) }
+            // UBAH 7: halaman Pesanan. Detail pesanan disambungkan besok.
+            composable(DestinasiPesanan.route) {
+                HalamanPesanan(onKlikPesanan = {})
+            }
             composable(DestinasiFavorit.route) { HalamanSementara(stringResource(DestinasiFavorit.titleRes)) }
             composable(DestinasiProfil.route) {
                 HalamanProfil(onKeluar = onKeluar)

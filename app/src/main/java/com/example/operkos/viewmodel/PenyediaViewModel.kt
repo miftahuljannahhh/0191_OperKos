@@ -29,7 +29,6 @@ object PenyediaViewModel {
                 aplikasiOperKos().container.penyimpanFoto
             )
         }
-        // TAMBAHAN 8: ViewModel detail barang (idBarang dari argumen navigasi)
         initializer {
             DetailBarangViewModel(
                 createSavedStateHandle(),
@@ -38,6 +37,8 @@ object PenyediaViewModel {
                 aplikasiOperKos().container.penyimpanToken
             )
         }
+        // TAMBAHAN 9: ViewModel daftar pesanan
+        initializer { PesananViewModel(aplikasiOperKos().container.repositoriPesanan) }
     }
 }
 

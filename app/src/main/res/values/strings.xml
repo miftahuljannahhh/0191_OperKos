@@ -96,4 +96,14 @@
     <string name="info_pembayaran">Pembayaran dan serah terima barang dilakukan langsung antara pembeli dan penjual di luar aplikasi.</string>
     <string name="barang_milik_sendiri">Ini barang milikmu.</string>
     <string name="barang_sudah_terjual">Barang ini sudah terjual.</string>
+
+    <!-- TAMBAHAN 11: layar Pesanan -->
+    <string name="tab_pesanan_saya">Pesanan Saya</string>
+    <string name="tab_pesanan_masuk">Pesanan Masuk</string>
+    <string name="cari_pesanan">Cari nama barang</string>
+    <string name="semua_status">Semua</string>
+    <string name="pesanan_saya_kosong">Belum ada pesanan. Pesan barang dari Beranda.</string>
+    <string name="pesanan_masuk_kosong">Belum ada pesanan masuk untuk barangmu.</string>
+    <string name="label_pembeli_nama">Pembeli: %1$s</string>
+    <string name="label_penjual_nama">Penjual: %1$s</string>
 </resources>
