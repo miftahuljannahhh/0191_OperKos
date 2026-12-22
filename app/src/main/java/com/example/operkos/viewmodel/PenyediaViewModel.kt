@@ -21,13 +21,21 @@ object PenyediaViewModel {
             )
         }
         initializer { BarangSayaViewModel(aplikasiOperKos().container.repositoriBarang) }
-        // TAMBAHAN 7: ViewModel form barang (idBarang diambil dari argumen navigasi)
         initializer {
             FormBarangViewModel(
                 createSavedStateHandle(),
                 aplikasiOperKos().container.repositoriBarang,
                 aplikasiOperKos().container.repositoriKategori,
                 aplikasiOperKos().container.penyimpanFoto
+            )
+        }
+        // TAMBAHAN 8: ViewModel detail barang (idBarang dari argumen navigasi)
+        initializer {
+            DetailBarangViewModel(
+                createSavedStateHandle(),
+                aplikasiOperKos().container.repositoriBarang,
+                aplikasiOperKos().container.repositoriPesanan,
+                aplikasiOperKos().container.penyimpanToken
             )
         }
     }

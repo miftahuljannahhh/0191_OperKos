@@ -84,4 +84,16 @@
     <string name="konfirmasi_ubah_barang">Data barang akan diperbarui sesuai isian form.</string>
     <string name="pesan_barang_ditambahkan">Barang berhasil ditambahkan</string>
     <string name="pesan_barang_diperbarui">Barang berhasil diperbarui</string>
+
+    <!-- TAMBAHAN 10: detail barang dan ajukan pesanan -->
+    <string name="judul_detail_barang">Detail Barang</string>
+    <string name="label_penjual">Penjual</string>
+    <string name="tombol_pesan">Pesan Barang</string>
+    <string name="judul_ajukan_pesanan">Ajukan Pesanan</string>
+    <string name="label_catatan_pesanan">Catatan untuk penjual (opsional)</string>
+    <string name="jumlah_karakter">%1$d/300 karakter</string>
+    <string name="tombol_ajukan">Ajukan</string>
+    <string name="info_pembayaran">Pembayaran dan serah terima barang dilakukan langsung antara pembeli dan penjual di luar aplikasi.</string>
+    <string name="barang_milik_sendiri">Ini barang milikmu.</string>
+    <string name="barang_sudah_terjual">Barang ini sudah terjual.</string>
 </resources>
