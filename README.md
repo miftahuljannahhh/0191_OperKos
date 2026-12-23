@@ -71,3 +71,6 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 - **Lapisan Data Pesanan** (`debd88c`): Model, ApiService, dan repositori untuk membuat, melihat, mengubah status, dan menghapus pesanan.
 - **Detail Barang & Ajukan Pesanan** (`a3d55c8`): Halaman detail barang (foto, harga, kategori, kondisi, penjual, status), tombol Pesan yang disembunyikan untuk barang sendiri, dan dialog catatan pesanan maksimal 300 karakter.
 - **Halaman Pesanan** (`fc46443`): Tab Pesanan Saya dan Pesanan Masuk, pencarian nama barang, saring status, serta keterangan pembayaran di luar aplikasi.
+- **ViewModel Detail Pesanan** (`cd60c03`): Pengelolaan detail pesanan, pilihan ubah status sesuai peran (penjual dan pembeli), dan hapus pesanan Selesai atau Dibatalkan.
+- **Halaman Detail Pesanan** (`e22f5c4`): Detail pesanan dengan nomor HP pihak lawan yang hanya tampil saat Disetujui atau Selesai, tombol Setujui, Tolak, Tandai Selesai, dan Batalkan dengan dialog konfirmasi, serta hapus pesanan.
+- **Ekspor Riwayat CSV** (`b4a1c91`): Ekspor seluruh pesanan pengguna ke file `riwayat_pesanan_<tanggal>_<jam>.csv` di penyimpanan internal tanpa nomor HP, lalu isi file dibaca kembali dan ditampilkan.
