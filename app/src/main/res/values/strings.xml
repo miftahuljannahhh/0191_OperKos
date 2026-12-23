@@ -109,4 +109,24 @@
 
     <!-- TAMBAHAN 12: detail pesanan -->
     <string name="judul_detail_pesanan">Detail Pesanan</string>
+
+    <!-- TAMBAHAN 13: isi detail pesanan, ubah status, dan hapus -->
+    <string name="label_pembeli">Pembeli</string>
+    <string name="label_tanggal">Tanggal</string>
+    <string name="label_catatan">Catatan</string>
+    <string name="tanpa_catatan">-</string>
+    <string name="label_hp_pembeli">No. HP Pembeli</string>
+    <string name="label_hp_penjual">No. HP Penjual</string>
+    <string name="info_hp_tersembunyi">Nomor HP pihak lawan tampil setelah pesanan Disetujui.</string>
+    <string name="tombol_setujui">Setujui</string>
+    <string name="tombol_tolak">Tolak</string>
+    <string name="tombol_selesai">Tandai Selesai</string>
+    <string name="tombol_batalkan_pesanan">Batalkan Pesanan</string>
+    <string name="tombol_hapus_pesanan">Hapus Pesanan</string>
+    <string name="konfirmasi_status_judul">Ubah status pesanan?</string>
+    <string name="konfirmasi_status_isi">Status pesanan akan diubah menjadi %1$s.</string>
+    <string name="konfirmasi_status_selesai">Status pesanan akan diubah menjadi Selesai dan barang akan ditandai Terjual.</string>
+    <string name="tombol_ya_ubah">Ya, Ubah</string>
+    <string name="konfirmasi_hapus_pesanan">Pesanan ini akan dihapus dari riwayatmu.</string>
+    <string name="pesan_pesanan_dihapus">Pesanan dihapus</string>
 </resources>

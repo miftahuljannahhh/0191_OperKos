@@ -15,6 +15,7 @@ import androidx.navigation.navArgument
 import com.example.operkos.uicontroller.route.DestinasiBarangSaya
 import com.example.operkos.uicontroller.route.DestinasiBeranda
 import com.example.operkos.uicontroller.route.DestinasiDetailBarang
+import com.example.operkos.uicontroller.route.DestinasiDetailPesanan
 import com.example.operkos.uicontroller.route.DestinasiFavorit
 import com.example.operkos.uicontroller.route.DestinasiFormBarang
 import com.example.operkos.uicontroller.route.DestinasiKategori
@@ -24,6 +25,7 @@ import com.example.operkos.uicontroller.route.DestinasiProfil
 import com.example.operkos.view.HalamanBarangSaya
 import com.example.operkos.view.HalamanBeranda
 import com.example.operkos.view.HalamanDetailBarang
+import com.example.operkos.view.HalamanDetailPesanan
 import com.example.operkos.view.HalamanFormBarang
 import com.example.operkos.view.HalamanKategori
 import com.example.operkos.view.HalamanPesanan
@@ -77,9 +79,20 @@ fun HalamanUtamaClient(
             ) {
                 HalamanDetailBarang(onKembali = { navController.navigateUp() })
             }
-            // UBAH 7: halaman Pesanan. Detail pesanan disambungkan besok.
+            // UBAH 8: klik pesanan membuka detail pesanan
             composable(DestinasiPesanan.route) {
-                HalamanPesanan(onKlikPesanan = {})
+                HalamanPesanan(
+                    onKlikPesanan = { id -> navController.navigate(DestinasiDetailPesanan.rute(id)) }
+                )
+            }
+            // TAMBAHAN 3: detail pesanan
+            composable(
+                route = DestinasiDetailPesanan.routeWithArgs,
+                arguments = listOf(
+                    navArgument(DestinasiDetailPesanan.idPesananArg) { type = NavType.IntType }
+                )
+            ) {
+                HalamanDetailPesanan(onKembali = { navController.navigateUp() })
             }
             composable(DestinasiFavorit.route) { HalamanSementara(stringResource(DestinasiFavorit.titleRes)) }
             composable(DestinasiProfil.route) {
