@@ -67,3 +67,12 @@ object DestinasiDetailBarang : DestinasiNavigasi {
     val routeWithArgs = "$route/{$idBarangArg}"
     fun rute(idBarang: Int) = "$route/$idBarang"
 }
+
+// TAMBAHAN 5: detail pesanan (REQ-PSN-02)
+object DestinasiDetailPesanan : DestinasiNavigasi {
+    override val route = "detail_pesanan"
+    override val titleRes = R.string.judul_detail_pesanan
+    const val idPesananArg = "idPesanan"
+    val routeWithArgs = "$route/{$idPesananArg}"
+    fun rute(idPesanan: Int) = "$route/$idPesanan"
+}

@@ -106,4 +106,7 @@
     <string name="pesanan_masuk_kosong">Belum ada pesanan masuk untuk barangmu.</string>
     <string name="label_pembeli_nama">Pembeli: %1$s</string>
     <string name="label_penjual_nama">Penjual: %1$s</string>
+
+    <!-- TAMBAHAN 12: detail pesanan -->
+    <string name="judul_detail_pesanan">Detail Pesanan</string>
 </resources>

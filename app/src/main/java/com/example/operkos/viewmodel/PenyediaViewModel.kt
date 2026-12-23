@@ -37,8 +37,15 @@ object PenyediaViewModel {
                 aplikasiOperKos().container.penyimpanToken
             )
         }
-        // TAMBAHAN 9: ViewModel daftar pesanan
         initializer { PesananViewModel(aplikasiOperKos().container.repositoriPesanan) }
+        // TAMBAHAN 10: ViewModel detail pesanan (idPesanan dari argumen navigasi)
+        initializer {
+            DetailPesananViewModel(
+                createSavedStateHandle(),
+                aplikasiOperKos().container.repositoriPesanan,
+                aplikasiOperKos().container.penyimpanToken
+            )
+        }
     }
 }
 
