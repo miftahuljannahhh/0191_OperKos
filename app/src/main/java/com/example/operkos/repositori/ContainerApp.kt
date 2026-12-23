@@ -23,8 +23,9 @@ interface ContainerApp {
     val repositoriKategori: RepositoriKategori
     val repositoriBarang: RepositoriBarang
     val penyimpanFoto: PenyimpanFoto
-    // TAMBAHAN 12: repositori pesanan
     val repositoriPesanan: RepositoriPesanan
+    // TAMBAHAN 15: ekspor riwayat pesanan ke CSV (REQ-FILE-02)
+    val eksporRiwayat: EksporRiwayat
 }
 
 class DefaultContainerApp(context: Context) : ContainerApp {
@@ -50,8 +51,6 @@ class DefaultContainerApp(context: Context) : ContainerApp {
     private val serviceProfil: ServiceApiProfil by lazy { retrofit.create(ServiceApiProfil::class.java) }
     private val serviceKategori: ServiceApiKategori by lazy { retrofit.create(ServiceApiKategori::class.java) }
     private val serviceBarang: ServiceApiBarang by lazy { retrofit.create(ServiceApiBarang::class.java) }
-
-    // TAMBAHAN 13: service pesanan
     private val servicePesanan: ServiceApiPesanan by lazy { retrofit.create(ServiceApiPesanan::class.java) }
 
     override val repositoriAuth: RepositoriAuth by lazy {
@@ -70,8 +69,10 @@ class DefaultContainerApp(context: Context) : ContainerApp {
         JaringanRepositoriBarang(serviceBarang)
     }
 
-    // TAMBAHAN 14: repositori pesanan
     override val repositoriPesanan: RepositoriPesanan by lazy {
         JaringanRepositoriPesanan(servicePesanan)
     }
+
+    // TAMBAHAN 16: ekspor riwayat memakai penyimpanan internal (filesDir)
+    override val eksporRiwayat: EksporRiwayat = EksporRiwayat(context, repositoriPesanan)
 }

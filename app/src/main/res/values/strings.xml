@@ -129,4 +129,10 @@
     <string name="tombol_ya_ubah">Ya, Ubah</string>
     <string name="konfirmasi_hapus_pesanan">Pesanan ini akan dihapus dari riwayatmu.</string>
     <string name="pesan_pesanan_dihapus">Pesanan dihapus</string>
+
+    <!-- TAMBAHAN 14: ekspor riwayat pesanan (CSV) -->
+    <string name="tombol_ekspor_riwayat">Ekspor Riwayat</string>
+    <string name="judul_hasil_ekspor">Riwayat Pesanan Tersimpan</string>
+    <string name="info_lokasi_ekspor">File %1$s disimpan di penyimpanan internal aplikasi. Isi file:</string>
+    <string name="tombol_tutup">Tutup</string>
 </resources>

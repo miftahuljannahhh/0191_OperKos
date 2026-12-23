@@ -7,6 +7,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.operkos.modeldata.HasilApi
 import com.example.operkos.modeldata.Pesanan
+import com.example.operkos.repositori.EksporRiwayat
+import com.example.operkos.repositori.HasilEkspor
 import com.example.operkos.repositori.RepositoriPesanan
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -25,10 +27,18 @@ data class UiPesanan(
     val pesanMuat: String? = null,
     val daftar: List<Pesanan> = emptyList(),
     val kataKunci: String = "",
-    val statusDipilih: String? = null // null = semua status
+    val statusDipilih: String? = null, // null = semua status
+    // TAMBAHAN 1: ekspor riwayat (REQ-FILE-02, REQ-FILE-03)
+    val mengekspor: Boolean = false,
+    val hasilEkspor: HasilEkspor? = null,
+    val pesan: String? = null
 )
 
-class PesananViewModel(private val repositoriPesanan: RepositoriPesanan) : ViewModel() {
+class PesananViewModel(
+    private val repositoriPesanan: RepositoriPesanan,
+    // TAMBAHAN 2: ekspor riwayat
+    private val eksporRiwayat: EksporRiwayat
+) : ViewModel() {
 
     var uiState by mutableStateOf(UiPesanan())
         private set
@@ -71,5 +81,26 @@ class PesananViewModel(private val repositoriPesanan: RepositoriPesanan) : ViewM
             is HasilApi.Sukses -> uiState.copy(memuat = false, daftar = hasil.data)
             is HasilApi.Gagal -> uiState.copy(memuat = false, pesanMuat = hasil.pesan)
         }
+    }
+
+    // TAMBAHAN 3: tulis riwayat ke CSV lalu tampilkan isinya.
+    // Bila kosong atau gagal, hanya tampil pesan tanpa menutup layar (REQ-FILE-03).
+    fun ekspor() {
+        if (uiState.mengekspor) return
+        uiState = uiState.copy(mengekspor = true)
+        viewModelScope.launch {
+            uiState = when (val hasil = eksporRiwayat.ekspor()) {
+                is HasilApi.Sukses -> uiState.copy(mengekspor = false, hasilEkspor = hasil.data)
+                is HasilApi.Gagal -> uiState.copy(mengekspor = false, pesan = hasil.pesan)
+            }
+        }
+    }
+
+    fun tutupHasilEkspor() {
+        uiState = uiState.copy(hasilEkspor = null)
+    }
+
+    fun pesanDitampilkan() {
+        uiState = uiState.copy(pesan = null)
     }
 }

@@ -1,27 +1,40 @@
 package com.example.operkos.view
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.operkos.R
 import com.example.operkos.viewmodel.DAFTAR_STATUS_PESANAN
@@ -38,6 +51,7 @@ fun HalamanPesanan(
     viewModel: PesananViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     val ui = viewModel.uiState
+    val snackbarHostState = remember { SnackbarHostState() }
     val daftarTab = listOf(
         TIPE_PESANAN_SAYA to R.string.tab_pesanan_saya,
         TIPE_PESANAN_MASUK to R.string.tab_pesanan_masuk
@@ -46,9 +60,18 @@ fun HalamanPesanan(
     // Muat ulang setiap kali halaman ini tampil
     LaunchedEffect(Unit) { viewModel.muat() }
 
+    // TAMBAHAN 1: pesan ekspor (misalnya "Belum ada pesanan untuk diekspor")
+    LaunchedEffect(ui.pesan) {
+        ui.pesan?.let {
+            snackbarHostState.showSnackbar(it)
+            viewModel.pesanDitampilkan()
+        }
+    }
+
     Scaffold(
         modifier = modifier,
-        topBar = { OperKosTopAppBar(judul = stringResource(R.string.judul_pesanan)) }
+        topBar = { OperKosTopAppBar(judul = stringResource(R.string.judul_pesanan)) },
+        snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
         Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             // REQ-PSN-02: tab Pesanan Saya (pembeli) dan Pesanan Masuk (penjual)
@@ -70,6 +93,16 @@ fun HalamanPesanan(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                Spacer(Modifier.height(dimensionResource(R.dimen.padding_small)))
+
+                // TAMBAHAN 2: tombol Ekspor Riwayat (SRS 3.8.2)
+                OutlinedButton(
+                    onClick = viewModel::ekspor,
+                    enabled = !ui.mengekspor,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(stringResource(R.string.tombol_ekspor_riwayat))
+                }
                 Spacer(Modifier.height(dimensionResource(R.dimen.padding_small)))
 
                 // REQ-PSN-05: cari nama barang
@@ -124,5 +157,36 @@ fun HalamanPesanan(
                 }
             }
         }
+    }
+
+    // TAMBAHAN 3: REQ-FILE-03, isi file CSV yang dibaca kembali ditampilkan sebagai pratinjau
+    ui.hasilEkspor?.let { hasil ->
+        AlertDialog(
+            onDismissRequest = viewModel::tutupHasilEkspor,
+            title = { Text(stringResource(R.string.judul_hasil_ekspor)) },
+            text = {
+                Column {
+                    Text(
+                        text = stringResource(R.string.info_lokasi_ekspor, hasil.namaFile),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    Spacer(Modifier.height(dimensionResource(R.dimen.padding_small)))
+                    Text(
+                        text = hasil.isi,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontFamily = FontFamily.Monospace,
+                        modifier = Modifier
+                            .heightIn(max = 300.dp)
+                            .verticalScroll(rememberScrollState())
+                            .horizontalScroll(rememberScrollState())
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = viewModel::tutupHasilEkspor) {
+                    Text(stringResource(R.string.tombol_tutup))
+                }
+            }
+        )
     }
 }
