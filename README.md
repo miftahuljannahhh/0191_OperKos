@@ -77,3 +77,6 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 - **Lapisan Data Favorit** (`c49da72`): Model, ApiService, dan repositori untuk menyimpan, melihat, mencari, mengubah catatan, dan menghapus favorit.
 - **Ikon Favorit di Detail Barang** (`3e9f32b`): Ikon hati untuk menyimpan barang milik pengguna lain ke Favorit, satu kali untuk setiap barang, dan tidak tampil pada barang sendiri.
 - **Halaman Favorit** (`9107524`): Daftar favorit berisi foto, judul, harga, status dengan label Terjual, dan catatan, disertai pencarian judul atau catatan, ubah catatan maksimal 200 karakter, serta hapus dengan dialog konfirmasi.
+- **Lapisan Data Kelola Pengguna** (`1073ebd`): Model akun tanpa password, ApiService, dan repositori untuk melihat, mencari, menambah, mengubah, dan menghapus akun oleh Admin.
+- **ViewModel Kelola Pengguna** (`2840232`): Pencarian nama atau email, validasi tambah akun sesuai aturan register, ubah nama, peran, dan status aktif, serta hapus akun dengan konfirmasi.
+- **Halaman Kelola Pengguna** (`791d67b`): Menu Client milik Admin berisi daftar akun dengan peran dan status, form tambah dan ubah, perlindungan akun Admin sendiri dari penurunan peran, penonaktifan, dan penghapusan, serta tombol Keluar dengan dialog konfirmasi.
