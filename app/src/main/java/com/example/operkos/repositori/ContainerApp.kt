@@ -5,6 +5,8 @@ import com.example.operkos.apiservice.AuthenticatorRefresh
 import com.example.operkos.apiservice.InterceptorToken
 import com.example.operkos.apiservice.ServiceApiAuth
 import com.example.operkos.apiservice.ServiceApiBarang
+// TAMBAHAN 17: service favorit
+import com.example.operkos.apiservice.ServiceApiFavorit
 import com.example.operkos.apiservice.ServiceApiKategori
 import com.example.operkos.apiservice.ServiceApiPesanan
 import com.example.operkos.apiservice.ServiceApiProfil
@@ -26,6 +28,8 @@ interface ContainerApp {
     val repositoriPesanan: RepositoriPesanan
     // TAMBAHAN 15: ekspor riwayat pesanan ke CSV (REQ-FILE-02)
     val eksporRiwayat: EksporRiwayat
+    // TAMBAHAN 18: data favorit (SRS 3.6)
+    val repositoriFavorit: RepositoriFavorit
 }
 
 class DefaultContainerApp(context: Context) : ContainerApp {
@@ -52,6 +56,8 @@ class DefaultContainerApp(context: Context) : ContainerApp {
     private val serviceKategori: ServiceApiKategori by lazy { retrofit.create(ServiceApiKategori::class.java) }
     private val serviceBarang: ServiceApiBarang by lazy { retrofit.create(ServiceApiBarang::class.java) }
     private val servicePesanan: ServiceApiPesanan by lazy { retrofit.create(ServiceApiPesanan::class.java) }
+    // TAMBAHAN 19: service favorit
+    private val serviceFavorit: ServiceApiFavorit by lazy { retrofit.create(ServiceApiFavorit::class.java) }
 
     override val repositoriAuth: RepositoriAuth by lazy {
         JaringanRepositoriAuth(serviceAuth, penyimpanToken)
@@ -75,4 +81,9 @@ class DefaultContainerApp(context: Context) : ContainerApp {
 
     // TAMBAHAN 16: ekspor riwayat memakai penyimpanan internal (filesDir)
     override val eksporRiwayat: EksporRiwayat = EksporRiwayat(context, repositoriPesanan)
+
+    // TAMBAHAN 20: repositori favorit
+    override val repositoriFavorit: RepositoriFavorit by lazy {
+        JaringanRepositoriFavorit(serviceFavorit)
+    }
 }
