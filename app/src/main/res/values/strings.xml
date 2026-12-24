@@ -33,7 +33,8 @@
     <string name="judul_favorit">Favorit</string>
     <string name="judul_profil">Profil</string>
     <string name="judul_kategori">Kategori</string>
-    <string name="judul_pengguna">Pengguna</string>
+    <!-- UBAH 1: SRS 4.1, menu bawah Admin berisi Kategori dan Client -->
+    <string name="judul_pengguna">Client</string>
 
     <!-- TAMBAHAN 5: layar Profil -->
     <string name="label_peran">Peran</string>
@@ -148,4 +149,16 @@
     <string name="label_catatan_favorit">Catatan pribadi (opsional)</string>
     <string name="jumlah_karakter_favorit">%1$d/200 karakter</string>
     <string name="konfirmasi_hapus_favorit">\"%1$s\" akan dihapus dari daftar Favorit.</string>
+
+    <!-- TAMBAHAN 17: kelola pengguna (menu Client milik Admin) -->
+    <string name="cari_akun">Cari nama atau email</string>
+    <string name="akun_kosong">Akun tidak ditemukan.</string>
+    <string name="tambah_akun">Tambah Akun</string>
+    <string name="ubah_akun">Ubah Akun</string>
+    <string name="label_akun_aktif">Akun aktif</string>
+    <string name="status_aktif">Aktif</string>
+    <string name="status_nonaktif">Nonaktif</string>
+    <string name="nama_akun_saya">%1$s (Anda)</string>
+    <string name="info_akun_sendiri">Peran dan status akun Anda sendiri tidak dapat diubah.</string>
+    <string name="konfirmasi_hapus_akun">Akun \"%1$s\" akan dihapus beserta barang, favorit, pesanan, dan token miliknya.</string>
 </resources>

@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -30,9 +29,10 @@ import com.example.operkos.view.HalamanDetailPesanan
 import com.example.operkos.view.HalamanFavorit
 import com.example.operkos.view.HalamanFormBarang
 import com.example.operkos.view.HalamanKategori
+// TAMBAHAN 5: halaman kelola pengguna
+import com.example.operkos.view.HalamanKelolaAkun
 import com.example.operkos.view.HalamanPesanan
 import com.example.operkos.view.HalamanProfil
-import com.example.operkos.view.HalamanSementara
 
 @Composable
 fun HalamanUtamaClient(
@@ -126,9 +126,9 @@ fun HalamanUtamaAdmin(
             modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)
         ) {
             composable(DestinasiKategori.route) { HalamanKategori() }
-            // SRS 4.1: logout Admin ada di halaman Pengguna
+            // UBAH 10: halaman kelola pengguna (menu Client), logout Admin ada di sini (SRS 4.1)
             composable(DestinasiPengguna.route) {
-                HalamanSementara(stringResource(DestinasiPengguna.titleRes), onKeluar = onKeluar)
+                HalamanKelolaAkun(onKeluar = onKeluar)
             }
         }
     }
