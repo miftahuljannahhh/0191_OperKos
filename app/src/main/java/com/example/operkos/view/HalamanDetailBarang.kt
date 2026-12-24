@@ -11,7 +11,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+// TAMBAHAN 1: ikon favorit
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -22,6 +28,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.dimensionResource
@@ -89,7 +96,27 @@ fun HalamanDetailBarang(
                 )
 
                 Column(modifier = Modifier.padding(dimensionResource(R.dimen.padding_large))) {
-                    Text(text = barang.judul, style = MaterialTheme.typography.headlineSmall)
+                    // TAMBAHAN 2: judul dan ikon Favorit (REQ-FAV-01), tidak tampil untuk barang sendiri
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = barang.judul,
+                            style = MaterialTheme.typography.headlineSmall,
+                            modifier = Modifier.weight(1f)
+                        )
+                        if (!ui.milikSendiri) {
+                            val sudahFavorit = ui.idFavorit != null
+                            IconButton(onClick = viewModel::tambahFavorit, enabled = !ui.prosesFavorit) {
+                                Icon(
+                                    imageVector = if (sudahFavorit) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                                    contentDescription = stringResource(
+                                        if (sudahFavorit) R.string.sudah_favorit else R.string.tambah_favorit
+                                    ),
+                                    tint = if (sudahFavorit) MaterialTheme.colorScheme.error
+                                    else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
                     Spacer(Modifier.height(dimensionResource(R.dimen.padding_small)))
                     Text(
                         text = formatRupiah(barang.harga),

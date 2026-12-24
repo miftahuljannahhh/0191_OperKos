@@ -135,4 +135,8 @@
     <string name="judul_hasil_ekspor">Riwayat Pesanan Tersimpan</string>
     <string name="info_lokasi_ekspor">File %1$s disimpan di penyimpanan internal aplikasi. Isi file:</string>
     <string name="tombol_tutup">Tutup</string>
+
+    <!-- TAMBAHAN 15: ikon favorit di detail barang -->
+    <string name="tambah_favorit">Simpan ke Favorit</string>
+    <string name="sudah_favorit">Sudah ada di Favorit</string>
 </resources>

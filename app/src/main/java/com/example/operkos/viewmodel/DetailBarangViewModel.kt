@@ -9,6 +9,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.operkos.modeldata.Barang
 import com.example.operkos.modeldata.HasilApi
 import com.example.operkos.repositori.PenyimpanToken
+// TAMBAHAN 1: favorit
+import com.example.operkos.repositori.RepositoriFavorit
 import com.example.operkos.repositori.RepositoriBarang
 import com.example.operkos.repositori.RepositoriPesanan
 import com.example.operkos.uicontroller.route.DestinasiDetailBarang
@@ -24,6 +26,9 @@ data class UiDetailBarang(
     val catatan: String = "",
     val errorCatatan: String? = null,
     val mengirim: Boolean = false,
+    // TAMBAHAN 2: id favorit bila barang sudah difavoritkan (null = belum)
+    val idFavorit: Int? = null,
+    val prosesFavorit: Boolean = false,
     // Pesan singkat (snackbar)
     val pesan: String? = null
 )
@@ -32,7 +37,9 @@ class DetailBarangViewModel(
     savedStateHandle: SavedStateHandle,
     private val repositoriBarang: RepositoriBarang,
     private val repositoriPesanan: RepositoriPesanan,
-    private val penyimpanToken: PenyimpanToken
+    private val penyimpanToken: PenyimpanToken,
+    // TAMBAHAN 3: repositori favorit
+    private val repositoriFavorit: RepositoriFavorit
 ) : ViewModel() {
 
     private val idBarang: Int = savedStateHandle.get<Int>(DestinasiDetailBarang.idBarangArg) ?: 0
@@ -56,6 +63,37 @@ class DetailBarangViewModel(
                     milikSendiri = hasil.data.penjualId == idSaya
                 )
                 is HasilApi.Gagal -> uiState.copy(memuat = false, pesanMuat = hasil.pesan)
+            }
+            // TAMBAHAN 4: cek apakah barang ini sudah ada di Favorit
+            if (uiState.barang != null && !uiState.milikSendiri) cekFavorit()
+        }
+    }
+
+    // ===== Favorit (REQ-FAV-01) =====
+    // TAMBAHAN 5: cari barang ini di daftar favorit milik pengguna
+    private suspend fun cekFavorit() {
+        val hasil = repositoriFavorit.daftar()
+        if (hasil is HasilApi.Sukses) {
+            uiState = uiState.copy(idFavorit = hasil.data.firstOrNull { it.barangId == idBarang }?.id)
+        }
+    }
+
+    // TAMBAHAN 6: simpan barang ke Favorit. Satu barang hanya sekali per pengguna.
+    fun tambahFavorit() {
+        if (uiState.prosesFavorit) return
+        if (uiState.idFavorit != null) {
+            uiState = uiState.copy(pesan = "Barang sudah ada di Favorit.")
+            return
+        }
+        uiState = uiState.copy(prosesFavorit = true)
+        viewModelScope.launch {
+            uiState = when (val hasil = repositoriFavorit.tambah(idBarang)) {
+                is HasilApi.Sukses -> uiState.copy(
+                    prosesFavorit = false,
+                    idFavorit = hasil.data.id,
+                    pesan = "Barang disimpan ke Favorit."
+                )
+                is HasilApi.Gagal -> uiState.copy(prosesFavorit = false, pesan = hasil.pesan)
             }
         }
     }
