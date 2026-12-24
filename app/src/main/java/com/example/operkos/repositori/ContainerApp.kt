@@ -4,6 +4,8 @@ import android.content.Context
 import com.example.operkos.apiservice.AuthenticatorRefresh
 import com.example.operkos.apiservice.InterceptorToken
 import com.example.operkos.apiservice.ServiceApiAuth
+// TAMBAHAN 21: service kelola pengguna
+import com.example.operkos.apiservice.ServiceApiAkun
 import com.example.operkos.apiservice.ServiceApiBarang
 // TAMBAHAN 17: service favorit
 import com.example.operkos.apiservice.ServiceApiFavorit
@@ -30,6 +32,8 @@ interface ContainerApp {
     val eksporRiwayat: EksporRiwayat
     // TAMBAHAN 18: data favorit (SRS 3.6)
     val repositoriFavorit: RepositoriFavorit
+    // TAMBAHAN 22: kelola pengguna untuk Admin (SRS 3.7)
+    val repositoriAkun: RepositoriAkun
 }
 
 class DefaultContainerApp(context: Context) : ContainerApp {
@@ -58,6 +62,8 @@ class DefaultContainerApp(context: Context) : ContainerApp {
     private val servicePesanan: ServiceApiPesanan by lazy { retrofit.create(ServiceApiPesanan::class.java) }
     // TAMBAHAN 19: service favorit
     private val serviceFavorit: ServiceApiFavorit by lazy { retrofit.create(ServiceApiFavorit::class.java) }
+    // TAMBAHAN 23: service kelola pengguna
+    private val serviceAkun: ServiceApiAkun by lazy { retrofit.create(ServiceApiAkun::class.java) }
 
     override val repositoriAuth: RepositoriAuth by lazy {
         JaringanRepositoriAuth(serviceAuth, penyimpanToken)
@@ -85,5 +91,10 @@ class DefaultContainerApp(context: Context) : ContainerApp {
     // TAMBAHAN 20: repositori favorit
     override val repositoriFavorit: RepositoriFavorit by lazy {
         JaringanRepositoriFavorit(serviceFavorit)
+    }
+
+    // TAMBAHAN 24: repositori kelola pengguna
+    override val repositoriAkun: RepositoriAkun by lazy {
+        JaringanRepositoriAkun(serviceAkun)
     }
 }
