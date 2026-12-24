@@ -74,3 +74,6 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 - **ViewModel Detail Pesanan** (`cd60c03`): Pengelolaan detail pesanan, pilihan ubah status sesuai peran (penjual dan pembeli), dan hapus pesanan Selesai atau Dibatalkan.
 - **Halaman Detail Pesanan** (`e22f5c4`): Detail pesanan dengan nomor HP pihak lawan yang hanya tampil saat Disetujui atau Selesai, tombol Setujui, Tolak, Tandai Selesai, dan Batalkan dengan dialog konfirmasi, serta hapus pesanan.
 - **Ekspor Riwayat CSV** (`b4a1c91`): Ekspor seluruh pesanan pengguna ke file `riwayat_pesanan_<tanggal>_<jam>.csv` di penyimpanan internal tanpa nomor HP, lalu isi file dibaca kembali dan ditampilkan.
+- **Lapisan Data Favorit** (`c49da72`): Model, ApiService, dan repositori untuk menyimpan, melihat, mencari, mengubah catatan, dan menghapus favorit.
+- **Ikon Favorit di Detail Barang** (`3e9f32b`): Ikon hati untuk menyimpan barang milik pengguna lain ke Favorit, satu kali untuk setiap barang, dan tidak tampil pada barang sendiri.
+- **Halaman Favorit** (`9107524`): Daftar favorit berisi foto, judul, harga, status dengan label Terjual, dan catatan, disertai pencarian judul atau catatan, ubah catatan maksimal 200 karakter, serta hapus dengan dialog konfirmasi.
