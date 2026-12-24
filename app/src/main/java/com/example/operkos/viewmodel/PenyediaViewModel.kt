@@ -55,6 +55,13 @@ object PenyediaViewModel {
         }
         // TAMBAHAN 2: halaman Favorit
         initializer { FavoritViewModel(aplikasiOperKos().container.repositoriFavorit) }
+        // TAMBAHAN 3: kelola pengguna untuk Admin
+        initializer {
+            KelolaAkunViewModel(
+                aplikasiOperKos().container.repositoriAkun,
+                aplikasiOperKos().container.penyimpanToken
+            )
+        }
     }
 }
 
