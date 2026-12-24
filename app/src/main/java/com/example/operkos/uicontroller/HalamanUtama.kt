@@ -26,6 +26,8 @@ import com.example.operkos.view.HalamanBarangSaya
 import com.example.operkos.view.HalamanBeranda
 import com.example.operkos.view.HalamanDetailBarang
 import com.example.operkos.view.HalamanDetailPesanan
+// TAMBAHAN 4: halaman Favorit
+import com.example.operkos.view.HalamanFavorit
 import com.example.operkos.view.HalamanFormBarang
 import com.example.operkos.view.HalamanKategori
 import com.example.operkos.view.HalamanPesanan
@@ -94,7 +96,12 @@ fun HalamanUtamaClient(
             ) {
                 HalamanDetailPesanan(onKembali = { navController.navigateUp() })
             }
-            composable(DestinasiFavorit.route) { HalamanSementara(stringResource(DestinasiFavorit.titleRes)) }
+            // UBAH 9: halaman Favorit, klik kartu membuka detail barang
+            composable(DestinasiFavorit.route) {
+                HalamanFavorit(
+                    onKlikBarang = { id -> navController.navigate(DestinasiDetailBarang.rute(id)) }
+                )
+            }
             composable(DestinasiProfil.route) {
                 HalamanProfil(onKeluar = onKeluar)
             }

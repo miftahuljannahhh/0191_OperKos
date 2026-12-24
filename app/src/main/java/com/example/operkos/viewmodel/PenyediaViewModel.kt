@@ -34,7 +34,9 @@ object PenyediaViewModel {
                 createSavedStateHandle(),
                 aplikasiOperKos().container.repositoriBarang,
                 aplikasiOperKos().container.repositoriPesanan,
-                aplikasiOperKos().container.penyimpanToken
+                aplikasiOperKos().container.penyimpanToken,
+                // TAMBAHAN 1: favorit di detail barang
+                aplikasiOperKos().container.repositoriFavorit
             )
         }
         // UBAH 1: PesananViewModel juga menerima ekspor riwayat
@@ -51,6 +53,8 @@ object PenyediaViewModel {
                 aplikasiOperKos().container.penyimpanToken
             )
         }
+        // TAMBAHAN 2: halaman Favorit
+        initializer { FavoritViewModel(aplikasiOperKos().container.repositoriFavorit) }
     }
 }
 

@@ -139,4 +139,13 @@
     <!-- TAMBAHAN 15: ikon favorit di detail barang -->
     <string name="tambah_favorit">Simpan ke Favorit</string>
     <string name="sudah_favorit">Sudah ada di Favorit</string>
+
+    <!-- TAMBAHAN 16: halaman Favorit -->
+    <string name="cari_favorit">Cari judul barang atau catatan</string>
+    <string name="favorit_kosong">Belum ada barang favorit. Ketuk ikon hati di detail barang untuk menyimpannya.</string>
+    <string name="belum_ada_catatan">Belum ada catatan</string>
+    <string name="ubah_catatan">Ubah Catatan</string>
+    <string name="label_catatan_favorit">Catatan pribadi (opsional)</string>
+    <string name="jumlah_karakter_favorit">%1$d/200 karakter</string>
+    <string name="konfirmasi_hapus_favorit">\"%1$s\" akan dihapus dari daftar Favorit.</string>
 </resources>
