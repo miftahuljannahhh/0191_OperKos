@@ -27,7 +27,9 @@ data class FormAkun(
     val noHp: String = "",
     val password: String = "",
     val role: String = "CLIENT",
-    val aktif: Boolean = true
+    val aktif: Boolean = true,
+    // TAMBAHAN 2: status sebelum diubah, untuk tahu apakah perlu konfirmasi
+    val aktifAwal: Boolean = true
 )
 
 data class UiKelolaAkun(
@@ -40,6 +42,8 @@ data class UiKelolaAkun(
     val form: FormAkun? = null,
     val errors: Map<String, String> = emptyMap(),
     val menyimpan: Boolean = false,
+    // TAMBAHAN 3: dialog konfirmasi ubah status akun (SRS 5.2)
+    val konfirmasiStatus: Boolean = false,
     // Dialog konfirmasi hapus (REQ-USR-04)
     val akunDihapus: Akun? = null,
     val menghapus: Boolean = false,
@@ -104,7 +108,8 @@ class KelolaAkunViewModel(
                 email = akun.email,
                 noHp = akun.noHp ?: "", // UBAH 1: nomor HP bisa kosong
                 role = akun.role,
-                aktif = akun.aktif
+                aktif = akun.aktif,
+                aktifAwal = akun.aktif
             ),
             errors = emptyMap()
         )
@@ -159,6 +164,27 @@ class KelolaAkunViewModel(
             uiState = uiState.copy(errors = errors)
             return
         }
+        // TAMBAHAN 4: SRS 5.2, mengaktifkan atau menonaktifkan akun perlu konfirmasi dulu
+        if (f.idDiubah != null && f.aktif != f.aktifAwal) {
+            uiState = uiState.copy(konfirmasiStatus = true)
+            return
+        }
+        kirimForm()
+    }
+
+    // TAMBAHAN 5: jawaban dialog konfirmasi ubah status akun
+    fun lanjutUbahStatus() {
+        uiState = uiState.copy(konfirmasiStatus = false)
+        kirimForm()
+    }
+
+    fun batalUbahStatus() {
+        uiState = uiState.copy(konfirmasiStatus = false)
+    }
+
+    // UBAH 2: proses kirim dipisah supaya bisa dipanggil setelah konfirmasi
+    private fun kirimForm() {
+        val f = uiState.form ?: return
         uiState = uiState.copy(menyimpan = true)
         viewModelScope.launch {
             val idDiubah = f.idDiubah

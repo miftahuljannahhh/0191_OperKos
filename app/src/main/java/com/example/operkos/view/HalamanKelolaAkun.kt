@@ -211,6 +211,35 @@ fun HalamanKelolaAkun(
         )
     }
 
+    // TAMBAHAN 3: SRS 5.2, konfirmasi sebelum mengaktifkan atau menonaktifkan akun
+    if (ui.konfirmasiStatus) {
+        val form = ui.form
+        if (form != null) {
+            AlertDialog(
+                onDismissRequest = viewModel::batalUbahStatus,
+                title = { Text(stringResource(R.string.konfirmasi_status_akun_judul)) },
+                text = {
+                    Text(
+                        stringResource(
+                            if (form.aktif) R.string.konfirmasi_aktifkan_akun else R.string.konfirmasi_nonaktifkan_akun,
+                            form.nama.trim()
+                        )
+                    )
+                },
+                confirmButton = {
+                    TextButton(onClick = viewModel::lanjutUbahStatus) {
+                        Text(stringResource(R.string.tombol_ya_ubah))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = viewModel::batalUbahStatus) {
+                        Text(stringResource(R.string.tombol_batal))
+                    }
+                }
+            )
+        }
+    }
+
     // REQ-USR-04: dialog konfirmasi hapus
     ui.akunDihapus?.let { akun ->
         AlertDialog(
