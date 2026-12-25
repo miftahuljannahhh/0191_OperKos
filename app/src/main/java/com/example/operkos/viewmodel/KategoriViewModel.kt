@@ -24,6 +24,8 @@ data class UiKategori(
     val namaForm: String = "",
     val errorNama: String? = null,
     val menyimpan: Boolean = false,
+    // TAMBAHAN 1: dialog konfirmasi sebelum menyimpan perubahan kategori (REQ-KAT-04)
+    val konfirmasiUbah: Boolean = false,
     // Dialog konfirmasi hapus
     val kategoriDihapus: Kategori? = null,
     // Pesan singkat (snackbar)
@@ -87,6 +89,27 @@ class KategoriViewModel(private val repositoriKategori: RepositoriKategori) : Vi
             uiState = uiState.copy(errorNama = "Nama kategori 3-50 karakter")
             return
         }
+        // TAMBAHAN 2: mengubah kategori perlu konfirmasi dulu, menambah langsung disimpan
+        if (uiState.idDiubah != null) {
+            uiState = uiState.copy(konfirmasiUbah = true)
+        } else {
+            kirimForm()
+        }
+    }
+
+    // TAMBAHAN 3: jawaban dialog konfirmasi ubah
+    fun lanjutUbah() {
+        uiState = uiState.copy(konfirmasiUbah = false)
+        kirimForm()
+    }
+
+    fun batalUbah() {
+        uiState = uiState.copy(konfirmasiUbah = false)
+    }
+
+    // UBAH 1: proses kirim dipisah supaya bisa dipanggil setelah konfirmasi
+    private fun kirimForm() {
+        val nama = uiState.namaForm.trim()
         val id = uiState.idDiubah
         uiState = uiState.copy(menyimpan = true)
         viewModelScope.launch {

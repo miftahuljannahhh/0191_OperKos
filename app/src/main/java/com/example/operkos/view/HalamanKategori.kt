@@ -153,8 +153,26 @@ fun HalamanKategori(
         )
     }
 
-    // Dialog konfirmasi hapus
-    ui.kategoriDihapus?.let { kategori ->
+    // TAMBAHAN 1: dialog konfirmasi ubah kategori (REQ-KAT-04)
+    if (ui.konfirmasiUbah) {
+        AlertDialog(
+            onDismissRequest = viewModel::batalUbah,
+            title = { Text(stringResource(R.string.konfirmasi_ubah_judul)) },
+            text = { Text(stringResource(R.string.konfirmasi_ubah_kategori, ui.namaForm.trim())) },
+            confirmButton = {
+                TextButton(onClick = viewModel::lanjutUbah) {
+                    Text(stringResource(R.string.tombol_ya_ubah))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = viewModel::batalUbah) {
+                    Text(stringResource(R.string.tombol_batal))
+                }
+            }
+        )
+    }
+
+    // Dialog konfirmasi hapus    ui.kategoriDihapus?.let { kategori ->
         AlertDialog(
             onDismissRequest = viewModel::batalHapus,
             title = { Text(stringResource(R.string.konfirmasi_hapus_judul)) },

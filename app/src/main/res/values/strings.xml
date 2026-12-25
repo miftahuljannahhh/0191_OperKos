@@ -164,4 +164,8 @@
 
     <!-- TAMBAHAN 18: tombol masuk mode ubah di Profil -->
     <string name="tombol_edit_profil">Edit Profil</string>
+
+    <!-- TAMBAHAN 19: konfirmasi ubah kategori dan peringatan serah terima -->
+    <string name="konfirmasi_ubah_kategori">Nama kategori akan diubah menjadi \"%1$s\".</string>
+    <string name="peringatan_serah_terima">Lakukan serah terima di tempat yang aman dan ramai, dan periksa barang sebelum membayar.</string>
 </resources>
