@@ -23,7 +23,20 @@ Project Akhir Pengembangan Aplikasi Mobile (PAM) 2026.
 - **Android:** Kotlin, Jetpack Compose, MVVM, Navigation Compose, Retrofit + Gson, DataStore, Coil
 - **Backend:** Express.js di atas Node.js, PostgreSQL (Neon), JWT (access dan refresh token)
 
-## 4. Progress Mingguan (Weekly Progress)
+## 4. Status Fitur
+
+| Kode | Fitur (SRS) | Status |
+|---|---|---|
+| F1 | Autentikasi: register, login, JWT access dan refresh token, masuk otomatis, logout | ✅ Selesai |
+| F2 | Otorisasi: menu berbeda untuk Admin dan Client, dicek juga di server | ✅ Selesai |
+| F3 | Barang: CRUDS, foto dari galeri, katalog, Barang Saya, pencarian dan filter kategori | ✅ Selesai |
+| F4 | Kategori: CRUDS oleh Admin, dibaca Client untuk form dan filter | ✅ Selesai |
+| F5 | Pesanan: CRUDS, ubah status, Pesanan Saya dan Pesanan Masuk | ✅ Selesai |
+| F6 | Favorit: CRUDS dengan catatan pribadi | ✅ Selesai |
+| F7 | Kelola Pengguna: CRUDS akun oleh Admin dan ubah profil oleh Client | ✅ Selesai |
+| F8 | Berkas Lokal: salinan foto dan ekspor riwayat pesanan ke CSV | ✅ Selesai |
+
+## 5. Progress Mingguan (Weekly Progress)
 
 Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git commit:
 
@@ -80,3 +93,11 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 - **Lapisan Data Kelola Pengguna** (`1073ebd`): Model akun tanpa password, ApiService, dan repositori untuk melihat, mencari, menambah, mengubah, dan menghapus akun oleh Admin.
 - **ViewModel Kelola Pengguna** (`2840232`): Pencarian nama atau email, validasi tambah akun sesuai aturan register, ubah nama, peran, dan status aktif, serta hapus akun dengan konfirmasi.
 - **Halaman Kelola Pengguna** (`791d67b`): Menu Client milik Admin berisi daftar akun dengan peran dan status, form tambah dan ubah, perlindungan akun Admin sendiri dari penurunan peran, penonaktifan, dan penghapusan, serta tombol Keluar dengan dialog konfirmasi.
+- **Perbaikan Kelola Pengguna** (`a92c965`): Aplikasi tidak lagi tertutup saat menampilkan akun tanpa nomor HP, misalnya akun Admin hasil seed. Nomor HP kosong ditampilkan sebagai tanda strip.
+- **Mode Edit Profil** (`8d6ed7a`): Profil tampil dalam mode lihat, lalu nama dan nomor HP baru dapat diubah setelah menekan Edit Profil, dengan pilihan Simpan atau Batal.
+- **Bulatan Inisial Profil** (`1e6a8e1`): Bagian atas Profil menampilkan bulatan berisi inisial nama, nama, dan peran pengguna tanpa menambah data baru.
+- **Konfirmasi Ubah Kategori** (`9b8d384`): Perubahan nama kategori oleh Admin didahului dialog konfirmasi sesuai REQ-KAT-04.
+- **Peringatan Serah Terima** (`b1829e8`, `11d3b26`): Detail pesanan berstatus Disetujui menampilkan peringatan agar serah terima dilakukan di tempat yang aman sesuai SRS 5.2.
+- **Penanganan Galat Data Server** (`0fde73d`): Data dari server yang formatnya tidak sesuai ditampilkan sebagai pesan kesalahan dengan tombol Coba Lagi, sehingga aplikasi tidak tertutup.
+- **Konfirmasi Ubah Status Akun** (`db1db2d`): Admin mendapat dialog konfirmasi sebelum mengaktifkan atau menonaktifkan akun sesuai SRS 5.2.
+- **Penguatan Validasi Backend** (repo backend `dab577a` sampai `16b33e8`): Nama kategori kembar ditolak tanpa membedakan huruf besar kecil, login gagal dibatasi 5 kali dalam 15 menit, pesanan aktif lain dibatalkan saat barang terjual, token dicabut saat akun dinonaktifkan, dan id wajib berupa angka.
