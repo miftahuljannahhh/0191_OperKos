@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -76,12 +77,9 @@ fun KartuBarang(
                     )
                 }
                 if (tampilkanStatus) {
-                    Text(
-                        text = barang.status,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = if (barang.status == "Terjual") MaterialTheme.colorScheme.error
-                        else MaterialTheme.colorScheme.tertiary
-                    )
+                    // UBAH 1: status tampil sebagai label pil berwarna
+                    Spacer(Modifier.height(4.dp))
+                    LabelStatus(teks = barang.status, warna = warnaStatusBarang(barang.status))
                 }
             }
         }

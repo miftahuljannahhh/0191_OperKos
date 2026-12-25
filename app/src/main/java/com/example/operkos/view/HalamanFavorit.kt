@@ -174,7 +174,7 @@ private fun KartuFavorit(
     onHapus: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val terjual = favorit.status == "Terjual"
+    // UBAH 3: warna status kini diatur oleh warnaStatusBarang
     KartuPutih(onKlik = onKlik, modifier = modifier.fillMaxWidth()) { // UBAH 2: kartu gaya modern
         Row(
             modifier = Modifier.padding(dimensionResource(R.dimen.padding_small)),
@@ -203,13 +203,8 @@ private fun KartuFavorit(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
-                Text(
-                    text = favorit.status,
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = if (terjual) FontWeight.Bold else FontWeight.Normal,
-                    color = if (terjual) MaterialTheme.colorScheme.error
-                    else MaterialTheme.colorScheme.tertiary
-                )
+                // UBAH 1: status tampil sebagai label pil berwarna, Terjual berwarna merah (REQ-FAV-02)
+                LabelStatus(teks = favorit.status, warna = warnaStatusBarang(favorit.status))
                 Text(
                     text = favorit.catatan ?: stringResource(R.string.belum_ada_catatan),
                     style = MaterialTheme.typography.bodySmall,

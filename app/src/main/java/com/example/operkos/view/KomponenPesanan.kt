@@ -86,11 +86,8 @@ fun KartuPesanan(
                 )
             }
             Spacer(Modifier.width(dimensionResource(R.dimen.padding_small)))
-            Text(
-                text = pesanan.status,
-                style = MaterialTheme.typography.labelMedium,
-                color = warnaStatusPesanan(pesanan.status)
-            )
+            // UBAH 1: status tampil sebagai label pil berwarna
+            LabelStatus(teks = pesanan.status, warna = warnaStatusPesanan(pesanan.status))
         }
     }
 }
