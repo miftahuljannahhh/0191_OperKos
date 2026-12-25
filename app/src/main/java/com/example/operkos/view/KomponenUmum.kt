@@ -1,6 +1,23 @@
 package com.example.operkos.view
 
+// TAMBAHAN 4: impor untuk bilah judul berwarna, logo, label status, dan ikon tampilan kosong
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.outlined.Inbox
+import androidx.compose.material.icons.outlined.Storefront
+import androidx.compose.material3.Surface
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -46,7 +63,16 @@ fun OperKosTopAppBar(
 ) {
     TopAppBar(
         title = { Text(judul) },
-        modifier = modifier,
+        // UBAH 1: bilah judul hijau tosca. Area status bar di atasnya tetap terang
+        // supaya ikon jam dan baterai tetap terbaca.
+        modifier = modifier.statusBarsPadding(),
+        windowInsets = WindowInsets(0, 0, 0, 0),
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            titleContentColor = MaterialTheme.colorScheme.onPrimary,
+            navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
+            actionIconContentColor = MaterialTheme.colorScheme.onPrimary
+        ),
         navigationIcon = {
             if (onKembali != null) {
                 IconButton(onClick = onKembali) {
@@ -143,21 +169,80 @@ fun TampilanGagal(
     }
 }
 
+// UBAH 2: tampilan kosong diberi ikon supaya halaman tidak terlihat sepi
 @Composable
 fun TampilanKosong(
     pesan: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    ikon: ImageVector = Icons.Outlined.Inbox
 ) {
-    Box(
+    Column(
         modifier = modifier
             .fillMaxSize()
             .padding(dimensionResource(R.dimen.padding_large)),
-        contentAlignment = Alignment.Center
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Icon(
+            imageVector = ikon,
+            contentDescription = null,
+            modifier = Modifier.size(72.dp),
+            tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+        )
+        Spacer(Modifier.height(dimensionResource(R.dimen.padding_medium)))
         Text(
             text = pesan,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+// TAMBAHAN 5: label status berbentuk pil dengan latar lembut, misalnya Tersedia atau Terjual
+@Composable
+fun LabelStatus(
+    teks: String,
+    warna: Color,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(50),
+        color = warna.copy(alpha = 0.14f)
+    ) {
+        Text(
+            text = teks,
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Medium,
+            color = warna,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp)
+        )
+    }
+}
+
+// TAMBAHAN 6: warna status barang, Terjual merah dan Tersedia hijau tosca
+@Composable
+fun warnaStatusBarang(status: String): Color =
+    if (status == "Terjual") MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+
+// TAMBAHAN 7: logo bulat OperKos untuk halaman Login dan Register
+@Composable
+fun LogoOperKos(
+    modifier: Modifier = Modifier,
+    ukuran: Dp = 96.dp
+) {
+    Box(
+        modifier = modifier
+            .size(ukuran)
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.primaryContainer),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = Icons.Outlined.Storefront,
+            contentDescription = null,
+            modifier = Modifier.size(ukuran / 2),
+            tint = MaterialTheme.colorScheme.onPrimaryContainer
         )
     }
 }
