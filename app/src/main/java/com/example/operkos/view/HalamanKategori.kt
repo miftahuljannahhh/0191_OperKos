@@ -172,7 +172,8 @@ fun HalamanKategori(
         )
     }
 
-    // Dialog konfirmasi hapus    ui.kategoriDihapus?.let { kategori ->
+    // Dialog konfirmasi hapus
+    ui.kategoriDihapus?.let { kategori ->
         AlertDialog(
             onDismissRequest = viewModel::batalHapus,
             title = { Text(stringResource(R.string.konfirmasi_hapus_judul)) },

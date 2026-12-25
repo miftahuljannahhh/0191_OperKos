@@ -161,7 +161,8 @@ fun HalamanDetailPesanan(
                     Spacer(Modifier.height(dimensionResource(R.dimen.padding_small)))
                 }
 
-                // REQ-PSN-07: keterangan pembayaran di luar aplikasi                Text(
+                // REQ-PSN-07: keterangan pembayaran di luar aplikasi
+                Text(
                     text = stringResource(R.string.info_pembayaran),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
