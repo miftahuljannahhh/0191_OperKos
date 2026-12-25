@@ -101,3 +101,8 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 - **Penanganan Galat Data Server** (`0fde73d`): Data dari server yang formatnya tidak sesuai ditampilkan sebagai pesan kesalahan dengan tombol Coba Lagi, sehingga aplikasi tidak tertutup.
 - **Konfirmasi Ubah Status Akun** (`db1db2d`): Admin mendapat dialog konfirmasi sebelum mengaktifkan atau menonaktifkan akun sesuai SRS 5.2.
 - **Penguatan Validasi Backend** (repo backend `dab577a` sampai `16b33e8`): Nama kategori kembar ditolak tanpa membedakan huruf besar kecil, login gagal dibatasi 5 kali dalam 15 menit, pesanan aktif lain dibatalkan saat barang terjual, token dicabut saat akun dinonaktifkan, dan id wajib berupa angka.
+- **Palet Warna Hijau Tosca** (`d8d2403`): Warna ungu bawaan template diganti palet hijau tosca untuk tema terang dan gelap, dan warna dinamis dimatikan supaya tampilan sama di semua perangkat.
+- **Tampilan Gaya Modern** (`fdd1814`, `5c7a6af`): Judul halaman besar dan tebal, kolom cari berbentuk pil, kartu putih bersudut bulat, serta ikon pada tampilan data kosong.
+- **Keterangan Pembayaran** (`09bc409`): Keterangan pembayaran di luar aplikasi ditampilkan di detail barang, dialog pesan, dan detail pesanan, sehingga daftar Pesanan lebih ringkas.
+- **Label Status Berwarna** (`3803854`): Status barang dan pesanan tampil sebagai label pil berwarna, dengan Terjual berwarna merah.
+- **Logo OperKos** (`01fc53e`): Halaman Login dan Register menampilkan logo bulat OperKos di atas judul.
