@@ -1,5 +1,7 @@
 package com.example.operkos.view
 
+// TAMBAHAN 5: bulatan inisial
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -10,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 // TAMBAHAN 2: ikon tombol Edit Profil
 import androidx.compose.material.icons.Icons
@@ -35,8 +38,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -89,16 +94,20 @@ fun HalamanProfil(
                         .verticalScroll(rememberScrollState())
                         .padding(dimensionResource(R.dimen.padding_large))
                 ) {
+                    // TAMBAHAN 3: bulatan inisial sebagai pengganti foto profil (hanya tampilan, tanpa data baru)
+                    KepalaProfil(
+                        nama = ui.namaAsli,
+                        peran = if (ui.role == "ADMIN") "Admin" else "Client"
+                    )
+                    Spacer(Modifier.height(dimensionResource(R.dimen.padding_large)))
+
                     // UBAH 1: mode lihat menampilkan data, mode ubah menampilkan kolom isian
                     if (!ui.modeUbah) {
                         InfoProfil(label = stringResource(R.string.label_nama), nilai = ui.nama)
                         InfoProfil(label = stringResource(R.string.label_no_hp), nilai = ui.noHp)
                     }
+                    // UBAH 2: peran sudah tampil di bagian atas, jadi daftar cukup sampai email
                     InfoProfil(label = stringResource(R.string.label_email), nilai = ui.email)
-                    InfoProfil(
-                        label = stringResource(R.string.label_peran),
-                        nilai = if (ui.role == "ADMIN") "Admin" else "Client"
-                    )
                     Spacer(Modifier.height(dimensionResource(R.dimen.padding_medium)))
 
                     if (ui.modeUbah) {
@@ -182,6 +191,46 @@ fun HalamanProfil(
         )
     }
 }
+
+// TAMBAHAN 4: bulatan inisial, nama, dan peran di bagian atas Profil
+@Composable
+private fun KepalaProfil(nama: String, peran: String) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(
+            modifier = Modifier
+                .size(96.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.primaryContainer),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = inisial(nama),
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        }
+        Spacer(Modifier.height(dimensionResource(R.dimen.padding_small)))
+        Text(text = nama, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+        Text(
+            text = peran,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+// "Pembeli Uji" -> "PU", "Budi" -> "B"
+private fun inisial(nama: String): String =
+    nama.trim()
+        .split(" ")
+        .filter { it.isNotBlank() }
+        .take(2)
+        .joinToString("") { it.first().uppercase() }
+        .ifEmpty { "?" }
 
 @Composable
 private fun InfoProfil(label: String, nilai: String) {
