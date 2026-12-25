@@ -60,6 +60,9 @@ fun HalamanRegister(
                 .padding(dimensionResource(R.dimen.padding_large)),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // TAMBAHAN 1: logo bulat OperKos, sedikit lebih kecil dari halaman Login
+            LogoOperKos(ukuran = 72.dp)
+            Spacer(Modifier.height(dimensionResource(R.dimen.padding_medium)))
             Text(
                 text = stringResource(R.string.judul_buat_akun),
                 style = MaterialTheme.typography.headlineMedium,

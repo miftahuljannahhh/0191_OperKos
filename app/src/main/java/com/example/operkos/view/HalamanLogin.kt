@@ -52,6 +52,9 @@ fun HalamanLogin(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // TAMBAHAN 1: logo bulat OperKos di atas judul
+            LogoOperKos()
+            Spacer(Modifier.height(dimensionResource(R.dimen.padding_medium)))
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineLarge,
