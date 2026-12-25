@@ -161,4 +161,7 @@
     <string name="nama_akun_saya">%1$s (Anda)</string>
     <string name="info_akun_sendiri">Peran dan status akun Anda sendiri tidak dapat diubah.</string>
     <string name="konfirmasi_hapus_akun">Akun \"%1$s\" akan dihapus beserta barang, favorit, pesanan, dan token miliknya.</string>
+
+    <!-- TAMBAHAN 18: tombol masuk mode ubah di Profil -->
+    <string name="tombol_edit_profil">Edit Profil</string>
 </resources>

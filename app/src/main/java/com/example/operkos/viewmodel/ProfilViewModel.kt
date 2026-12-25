@@ -18,7 +18,11 @@ data class UiProfil(
     val noHp: String = "",
     val errors: Map<String, String> = emptyMap(),
     val menyimpan: Boolean = false,
-    val pesanSimpan: String? = null
+    val pesanSimpan: String? = null,
+    // TAMBAHAN 1: mode ubah. Data hanya bisa diedit setelah menekan Edit Profil.
+    val modeUbah: Boolean = false,
+    val namaAsli: String = "",
+    val noHpAsli: String = ""
 )
 
 class ProfilViewModel(private val repositoriProfil: RepositoriProfil) : ViewModel() {
@@ -39,11 +43,29 @@ class ProfilViewModel(private val repositoriProfil: RepositoriProfil) : ViewMode
                     email = hasil.data.email,
                     role = hasil.data.role,
                     nama = hasil.data.nama,
-                    noHp = hasil.data.noHp
+                    noHp = hasil.data.noHp,
+                    namaAsli = hasil.data.nama,
+                    noHpAsli = hasil.data.noHp
                 )
                 is HasilApi.Gagal -> uiState.copy(memuat = false, pesanMuat = hasil.pesan)
             }
         }
+    }
+
+    // TAMBAHAN 2: masuk mode ubah
+    fun mulaiUbah() {
+        uiState = uiState.copy(modeUbah = true, errors = emptyMap())
+    }
+
+    // TAMBAHAN 3: batal ubah, data kembali seperti semula
+    fun batalUbah() {
+        if (uiState.menyimpan) return
+        uiState = uiState.copy(
+            modeUbah = false,
+            nama = uiState.namaAsli,
+            noHp = uiState.noHpAsli,
+            errors = emptyMap()
+        )
     }
 
     fun ubahNama(nilai: String) {
@@ -75,10 +97,14 @@ class ProfilViewModel(private val repositoriProfil: RepositoriProfil) : ViewMode
         uiState = uiState.copy(menyimpan = true)
         viewModelScope.launch {
             uiState = when (val hasil = repositoriProfil.ubahProfil(nama, noHp)) {
+                // UBAH 1: setelah tersimpan, kembali ke mode lihat
                 is HasilApi.Sukses -> uiState.copy(
                     menyimpan = false,
+                    modeUbah = false,
                     nama = hasil.data.nama,
                     noHp = hasil.data.noHp,
+                    namaAsli = hasil.data.nama,
+                    noHpAsli = hasil.data.noHp,
                     pesanSimpan = "Profil berhasil diperbarui"
                 )
                 is HasilApi.Gagal -> uiState.copy(

@@ -8,12 +8,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+// TAMBAHAN 2: ikon tombol Edit Profil
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -84,6 +89,11 @@ fun HalamanProfil(
                         .verticalScroll(rememberScrollState())
                         .padding(dimensionResource(R.dimen.padding_large))
                 ) {
+                    // UBAH 1: mode lihat menampilkan data, mode ubah menampilkan kolom isian
+                    if (!ui.modeUbah) {
+                        InfoProfil(label = stringResource(R.string.label_nama), nilai = ui.nama)
+                        InfoProfil(label = stringResource(R.string.label_no_hp), nilai = ui.noHp)
+                    }
                     InfoProfil(label = stringResource(R.string.label_email), nilai = ui.email)
                     InfoProfil(
                         label = stringResource(R.string.label_peran),
@@ -91,31 +101,51 @@ fun HalamanProfil(
                     )
                     Spacer(Modifier.height(dimensionResource(R.dimen.padding_medium)))
 
-                    KolomIsian(
-                        nilai = ui.nama,
-                        onNilaiBerubah = viewModel::ubahNama,
-                        label = stringResource(R.string.label_nama),
-                        pesanError = ui.errors["nama"]
-                    )
-                    KolomIsian(
-                        nilai = ui.noHp,
-                        onNilaiBerubah = viewModel::ubahNoHp,
-                        label = stringResource(R.string.label_no_hp),
-                        pesanError = ui.errors["no_hp"],
-                        jenisKeyboard = KeyboardType.Phone,
-                        aksiIme = ImeAction.Done
-                    )
+                    if (ui.modeUbah) {
+                        KolomIsian(
+                            nilai = ui.nama,
+                            onNilaiBerubah = viewModel::ubahNama,
+                            label = stringResource(R.string.label_nama),
+                            pesanError = ui.errors["nama"]
+                        )
+                        KolomIsian(
+                            nilai = ui.noHp,
+                            onNilaiBerubah = viewModel::ubahNoHp,
+                            label = stringResource(R.string.label_no_hp),
+                            pesanError = ui.errors["no_hp"],
+                            jenisKeyboard = KeyboardType.Phone,
+                            aksiIme = ImeAction.Done
+                        )
 
-                    Spacer(Modifier.height(dimensionResource(R.dimen.padding_medium)))
-                    Button(
-                        onClick = viewModel::simpan,
-                        enabled = !ui.menyimpan,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        if (ui.menyimpan) {
-                            CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                        } else {
-                            Text(stringResource(R.string.tombol_simpan))
+                        Spacer(Modifier.height(dimensionResource(R.dimen.padding_medium)))
+                        Button(
+                            onClick = viewModel::simpan,
+                            enabled = !ui.menyimpan,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            if (ui.menyimpan) {
+                                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                            } else {
+                                Text(stringResource(R.string.tombol_simpan))
+                            }
+                        }
+                        Spacer(Modifier.height(dimensionResource(R.dimen.padding_small)))
+                        OutlinedButton(
+                            onClick = viewModel::batalUbah,
+                            enabled = !ui.menyimpan,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(stringResource(R.string.tombol_batal))
+                        }
+                    } else {
+                        // TAMBAHAN 1: tombol Edit Profil untuk masuk mode ubah
+                        Button(
+                            onClick = viewModel::mulaiUbah,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Filled.Edit, contentDescription = null)
+                            Spacer(Modifier.width(dimensionResource(R.dimen.padding_small)))
+                            Text(stringResource(R.string.tombol_edit_profil))
                         }
                     }
                     Spacer(Modifier.height(dimensionResource(R.dimen.padding_small)))
