@@ -87,13 +87,7 @@ fun HalamanPesanan(
 
             Column(modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_medium))) {
                 Spacer(Modifier.height(dimensionResource(R.dimen.padding_small)))
-                // REQ-PSN-07: keterangan pembayaran di luar aplikasi
-                Text(
-                    text = stringResource(R.string.info_pembayaran),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(dimensionResource(R.dimen.padding_small)))
+                // UBAH 1: keterangan REQ-PSN-07 cukup di detail barang, dialog pesan, dan detail pesanan
 
                 // TAMBAHAN 2: tombol Ekspor Riwayat (SRS 3.8.2)
                 OutlinedButton(
