@@ -150,8 +150,18 @@ fun HalamanDetailPesanan(
                 }
                 Spacer(Modifier.height(dimensionResource(R.dimen.padding_small)))
 
-                // REQ-PSN-07: keterangan pembayaran di luar aplikasi
-                Text(
+                // TAMBAHAN 1: SRS 5.2, peringatan serah terima di tempat aman saat pesanan Disetujui
+                if (pesanan.status == "Disetujui") {
+                    Text(
+                        text = stringResource(R.string.peringatan_serah_terima),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                    Spacer(Modifier.height(dimensionResource(R.dimen.padding_small)))
+                }
+
+                // REQ-PSN-07: keterangan pembayaran di luar aplikasi                Text(
                     text = stringResource(R.string.info_pembayaran),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
