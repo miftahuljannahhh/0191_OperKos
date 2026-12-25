@@ -87,7 +87,7 @@ fun HalamanKategori(
                     contentPadding = PaddingValues(bottom = 88.dp) // supaya baris terakhir tidak tertutup tombol +
                 ) {
                     items(ui.daftar, key = { it.id }) { kategori ->
-                        Card(modifier = Modifier.fillMaxWidth()) {
+                        KartuPutih(modifier = Modifier.fillMaxWidth()) { // UBAH 1: kartu gaya modern
                             Row(
                                 modifier = Modifier.padding(
                                     start = dimensionResource(R.dimen.padding_medium),

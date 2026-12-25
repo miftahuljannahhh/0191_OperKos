@@ -1,16 +1,20 @@
 package com.example.operkos.view
 
-// TAMBAHAN 4: impor untuk bilah judul berwarna, logo, label status, dan ikon tampilan kosong
+// TAMBAHAN 4: impor untuk gaya modern, logo, label status, dan ikon tampilan kosong
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.outlined.Inbox
 import androidx.compose.material.icons.outlined.Storefront
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Surface
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -36,7 +40,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -62,16 +65,18 @@ fun OperKosTopAppBar(
     onKembali: (() -> Unit)? = null
 ) {
     TopAppBar(
-        title = { Text(judul) },
-        // UBAH 1: bilah judul hijau tosca. Area status bar di atasnya tetap terang
-        // supaya ikon jam dan baterai tetap terbaca.
-        modifier = modifier.statusBarsPadding(),
-        windowInsets = WindowInsets(0, 0, 0, 0),
+        // UBAH 1: gaya modern, judul besar dan tebal di atas latar terang
+        title = {
+            Text(
+                text = judul,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold
+            )
+        },
+        modifier = modifier,
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            titleContentColor = MaterialTheme.colorScheme.onPrimary,
-            navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
-            actionIconContentColor = MaterialTheme.colorScheme.onPrimary
+            containerColor = MaterialTheme.colorScheme.background,
+            scrolledContainerColor = MaterialTheme.colorScheme.background
         ),
         navigationIcon = {
             if (onKembali != null) {
@@ -124,10 +129,11 @@ fun KolomCari(
     placeholder: String,
     modifier: Modifier = Modifier
 ) {
-    OutlinedTextField(
+    // UBAH 3: kolom cari berbentuk pil berlatar abu muda tanpa garis tepi
+    TextField(
         value = nilai,
         onValueChange = onNilaiBerubah,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().padding(top = dimensionResource(R.dimen.padding_small)),
         placeholder = { Text(placeholder) },
         leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
         trailingIcon = if (nilai.isNotEmpty()) {
@@ -138,8 +144,33 @@ fun KolomCari(
             }
         } else null,
         singleLine = true,
+        shape = RoundedCornerShape(50),
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+            disabledIndicatorColor = Color.Transparent
+        ),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search)
     )
+}
+
+// TAMBAHAN 8: kartu putih bersudut bulat dengan garis tipis, dipakai semua daftar
+@Composable
+fun KartuPutih(
+    modifier: Modifier = Modifier,
+    onKlik: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val bentuk = RoundedCornerShape(16.dp)
+    val warna = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)
+    val garis = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    if (onKlik != null) {
+        Card(onClick = onKlik, modifier = modifier, shape = bentuk, colors = warna, border = garis, content = content)
+    } else {
+        Card(modifier = modifier, shape = bentuk, colors = warna, border = garis, content = content)
+    }
 }
 
 // TAMBAHAN 2: tampilan memuat, gagal, dan data kosong (SRS 4.1)

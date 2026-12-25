@@ -35,7 +35,7 @@ fun KartuBarang(
     tampilkanPenjual: Boolean = true,
     tampilkanStatus: Boolean = false
 ) {
-    Card(onClick = onKlik, modifier = modifier.fillMaxWidth()) {
+    KartuPutih(onKlik = onKlik, modifier = modifier.fillMaxWidth()) { // UBAH 2: kartu gaya modern
         Row(
             modifier = Modifier.padding(dimensionResource(R.dimen.padding_small)),
             verticalAlignment = Alignment.CenterVertically

@@ -291,7 +291,7 @@ private fun KartuAkun(
     onHapus: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Card(modifier = modifier.fillMaxWidth()) {
+    KartuPutih(modifier = modifier.fillMaxWidth()) { // UBAH 3: kartu gaya modern
         Row(
             modifier = Modifier.padding(
                 start = dimensionResource(R.dimen.padding_medium),
