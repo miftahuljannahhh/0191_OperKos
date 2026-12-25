@@ -7,7 +7,8 @@ data class Akun(
     val id: Int,
     val nama: String,
     val email: String,
-    @SerializedName("no_hp") val noHp: String,
+    // UBAH 1: nomor HP boleh kosong (akun Admin dari seed tidak punya nomor HP)
+    @SerializedName("no_hp") val noHp: String?,
     val role: String,
     val aktif: Boolean
 )

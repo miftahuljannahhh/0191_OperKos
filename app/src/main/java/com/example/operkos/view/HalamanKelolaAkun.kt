@@ -161,7 +161,7 @@ fun HalamanKelolaAkun(
                     } else {
                         // Email dan nomor HP hanya ditampilkan, tidak diubah oleh Admin
                         Text(
-                            text = "${form.email} | ${form.noHp}",
+                            text = "${form.email} | ${form.noHp.ifBlank { "-" }}", // UBAH 2: "-" bila nomor HP kosong
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -278,7 +278,7 @@ private fun KartuAkun(
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(text = akun.email, style = MaterialTheme.typography.bodySmall)
-                Text(text = akun.noHp, style = MaterialTheme.typography.bodySmall)
+                Text(text = akun.noHp ?: "-", style = MaterialTheme.typography.bodySmall) // UBAH 1: "-" bila nomor HP kosong
                 Text(
                     text = "${akun.role} | " + stringResource(
                         if (akun.aktif) R.string.status_aktif else R.string.status_nonaktif

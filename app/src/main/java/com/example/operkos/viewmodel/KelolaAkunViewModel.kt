@@ -102,7 +102,7 @@ class KelolaAkunViewModel(
                 idDiubah = akun.id,
                 nama = akun.nama,
                 email = akun.email,
-                noHp = akun.noHp,
+                noHp = akun.noHp ?: "", // UBAH 1: nomor HP bisa kosong
                 role = akun.role,
                 aktif = akun.aktif
             ),
