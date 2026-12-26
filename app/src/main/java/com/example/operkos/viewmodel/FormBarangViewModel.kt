@@ -34,6 +34,7 @@ data class UiFormBarang(
     val fotoLamaUrl: String? = null,   // foto yang sudah ada di server (mode ubah)
     val fotoSalinan: File? = null,     // salinan foto di penyimpanan internal (REQ-FILE-01)
     val daftarKategori: List<Kategori> = emptyList(),
+    val pesanKategori: String? = null, // TAMBAHAN 1: gagal memuat daftar kategori
     // Validasi dan proses simpan
     val errors: Map<String, String> = emptyMap(),
     val konfirmasiUbah: Boolean = false,
@@ -60,11 +61,13 @@ class FormBarangViewModel(
         if (idBarang > 0) muatBarang()
     }
 
-    private fun muatKategori() {
+    // UBAH 1: kegagalan memuat kategori ditampilkan dan bisa dicoba lagi (SRS 4.4)
+    fun muatKategori() {
+        uiState = uiState.copy(pesanKategori = null)
         viewModelScope.launch {
-            val hasil = repositoriKategori.daftar()
-            if (hasil is HasilApi.Sukses) {
-                uiState = uiState.copy(daftarKategori = hasil.data)
+            uiState = when (val hasil = repositoriKategori.daftar()) {
+                is HasilApi.Sukses -> uiState.copy(daftarKategori = hasil.data)
+                is HasilApi.Gagal -> uiState.copy(pesanKategori = hasil.pesan)
             }
         }
     }

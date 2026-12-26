@@ -164,6 +164,17 @@ fun HalamanFormBarang(
                     onPilih = { indeks -> viewModel.pilihKategori(ui.daftarKategori[indeks].id) },
                     pesanError = ui.errors["kategori_id"]
                 )
+                // TAMBAHAN 1: pesan dan Coba Lagi bila daftar kategori gagal dimuat
+                ui.pesanKategori?.let { pesan ->
+                    Text(
+                        text = pesan,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    TextButton(onClick = viewModel::muatKategori) {
+                        Text(stringResource(R.string.tombol_coba_lagi))
+                    }
+                }
                 KolomPilihan(
                     nilai = ui.kondisi,
                     label = stringResource(R.string.label_kondisi),
