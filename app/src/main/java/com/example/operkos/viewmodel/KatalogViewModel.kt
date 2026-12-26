@@ -33,11 +33,6 @@ class KatalogViewModel(
 
     private var jobMuat: Job? = null
 
-    init {
-        muatKategori()
-        muat()
-    }
-
     // Client boleh membaca daftar kategori untuk filter (REQ-KAT-02)
     private fun muatKategori() {
         viewModelScope.launch {
@@ -48,7 +43,9 @@ class KatalogViewModel(
         }
     }
 
+    // UBAH 1: dipanggil halaman Beranda, kategori ikut dimuat ulang (termasuk saat Coba Lagi)
     fun muat() {
+        muatKategori()
         jobMuat?.cancel()
         jobMuat = viewModelScope.launch { muatData() }
     }

@@ -5,13 +5,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
@@ -27,6 +30,9 @@ fun HalamanBeranda(
     viewModel: KatalogViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     val ui = viewModel.uiState
+
+    // TAMBAHAN 1: muat ulang setiap kali Beranda tampil
+    LaunchedEffect(Unit) { viewModel.muat() }
 
     Scaffold(
         modifier = modifier,
@@ -66,15 +72,19 @@ fun HalamanBeranda(
             }
 
             when {
-                ui.memuat -> TampilanMemuat()
+                // UBAH 1: indikator memuat hanya bila belum ada data, supaya posisi gulir tidak hilang
+                ui.memuat && ui.daftar.isEmpty() -> TampilanMemuat()
                 ui.pesanMuat != null -> TampilanGagal(pesan = ui.pesanMuat, onCobaLagi = viewModel::muat)
                 ui.daftar.isEmpty() -> TampilanKosong(pesan = stringResource(R.string.katalog_kosong))
-                else -> LazyColumn(
+                // UBAH 2: katalog berbentuk grid dua kolom
+                else -> LazyVerticalGrid(
+                    columns = GridCells.Fixed(2),
+                    horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
                     verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
                     contentPadding = PaddingValues(bottom = dimensionResource(R.dimen.padding_medium))
                 ) {
                     items(ui.daftar, key = { it.id }) { barang ->
-                        KartuBarang(barang = barang, onKlik = { onKlikBarang(barang.id) })
+                        KartuKatalog(barang = barang, onKlik = { onKlikBarang(barang.id) })
                     }
                 }
             }

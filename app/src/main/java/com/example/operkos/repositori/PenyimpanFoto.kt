@@ -13,7 +13,7 @@ import java.io.IOException
 class PenyimpanFoto(private val context: Context) {
 
     private val folder: File
-        get() = File(context.filesDir, "foto_sementara").apply { mkdirs() }
+        get() = File(context.filesDir, "operkos_photos").apply { mkdirs() } // UBAH 1: sesuai diagram F8 SRS
 
     // REQ-BRG-01: hanya JPG atau PNG, maksimal 2 MB
     suspend fun salin(uri: Uri): HasilApi<File> = withContext(Dispatchers.IO) {

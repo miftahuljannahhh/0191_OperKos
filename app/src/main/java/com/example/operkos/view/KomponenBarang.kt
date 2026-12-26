@@ -4,13 +4,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,7 +27,7 @@ import coil3.compose.AsyncImage
 import com.example.operkos.R
 import com.example.operkos.modeldata.Barang
 
-// Kartu barang untuk Katalog (dan nanti Barang Saya). Foto memakai AsyncImage (REQ-BRG-02).
+// Kartu barang berbentuk baris untuk Barang Saya. Foto memakai AsyncImage (REQ-BRG-02).
 @Composable
 fun KartuBarang(
     barang: Barang,
@@ -36,7 +36,7 @@ fun KartuBarang(
     tampilkanPenjual: Boolean = true,
     tampilkanStatus: Boolean = false
 ) {
-    KartuPutih(onKlik = onKlik, modifier = modifier.fillMaxWidth()) { // UBAH 2: kartu gaya modern
+    KartuPutih(onKlik = onKlik, modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(dimensionResource(R.dimen.padding_small)),
             verticalAlignment = Alignment.CenterVertically
@@ -65,7 +65,7 @@ fun KartuBarang(
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    text = "${barang.kategori} • ${barang.kondisi}",
+                    text = "${barang.kategori} \u2022 ${barang.kondisi}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -77,11 +77,59 @@ fun KartuBarang(
                     )
                 }
                 if (tampilkanStatus) {
-                    // UBAH 1: status tampil sebagai label pil berwarna
                     Spacer(Modifier.height(4.dp))
                     LabelStatus(teks = barang.status, warna = warnaStatusBarang(barang.status))
                 }
             }
+        }
+    }
+}
+
+// TAMBAHAN 1: kartu tegak untuk grid katalog di Beranda (diagram F2 pada SRS)
+@Composable
+fun KartuKatalog(
+    barang: Barang,
+    onKlik: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    KartuPutih(onKlik = onKlik, modifier = modifier.fillMaxWidth()) {
+        AsyncImage(
+            model = urlFoto(barang.fotoUrl),
+            contentDescription = barang.judul,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(1f)
+                .background(MaterialTheme.colorScheme.surfaceVariant)
+        )
+        Column(modifier = Modifier.padding(dimensionResource(R.dimen.padding_small))) {
+            Text(
+                text = barang.judul,
+                style = MaterialTheme.typography.titleSmall,
+                minLines = 2,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = formatRupiah(barang.harga),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Text(
+                text = "${barang.kategori} \u2022 ${barang.kondisi}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = stringResource(R.string.dijual_oleh, barang.penjual),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }
