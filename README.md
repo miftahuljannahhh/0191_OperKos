@@ -36,7 +36,70 @@ Project Akhir Pengembangan Aplikasi Mobile (PAM) 2026.
 | F7 | Kelola Pengguna: CRUDS akun oleh Admin dan ubah profil oleh Client | ✅ Selesai |
 | F8 | Berkas Lokal: salinan foto dan ekspor riwayat pesanan ke CSV | ✅ Selesai |
 
-## 5. Progress Mingguan (Weekly Progress)
+## 5. Cara Menjalankan
+
+Jalankan backend lebih dulu, baru aplikasi Android.
+
+### Backend
+
+Kebutuhan: Node.js (versi LTS) dan database PostgreSQL (Neon).
+
+1. Unduh dan pasang dependency:
+
+   ~~~
+   git clone https://github.com/miftahuljannahhh/0191_API_OperKos.git
+   cd 0191_API_OperKos
+   npm install
+   ~~~
+
+2. Jalankan isi file `database/schema.sql` pada database (misalnya lewat SQL Editor Neon).
+3. Buat file `.env` di folder backend:
+
+   ~~~
+   PORT=3000
+   DATABASE_URL=<connection string PostgreSQL>
+   JWT_ACCESS_SECRET=<teks acak yang panjang>
+   JWT_REFRESH_SECRET=<teks acak lain yang panjang>
+   ~~~
+
+4. Buat akun Admin: `node scripts/seedAdmin.js`
+5. Jalankan server: `npm run dev` (alamat `http://localhost:3000`)
+
+### Android
+
+1. Clone repository ini, lalu buka di Android Studio dan tunggu Gradle Sync selesai.
+2. Pastikan backend sedang berjalan.
+3. Jalankan aplikasi di emulator (minimal Android 7.0 / API 24). Aplikasi mengakses backend di `http://10.0.2.2:3000/`, yaitu alamat laptop dilihat dari emulator.
+
+## 6. Akun Demo
+
+| Peran | Email | Password |
+|---|---|---|
+| Admin | admin@operkos.com | Admin123! |
+| Client (penjual) | client1@gmail.com | rahasia123 |
+| Client (pembeli) | pembeli@gmail.com | rahasia123 |
+
+Akun Admin dibuat oleh `seedAdmin.js`. Pada database baru, akun Client didaftarkan lewat halaman Register.
+
+## 7. Tangkapan Layar
+
+### Client
+
+| Login | Register | Beranda | Detail Barang |
+|---|---|---|---|
+| <img src="docs/screenshot/login.png" width="200"> | <img src="docs/screenshot/register.png" width="200"> | <img src="docs/screenshot/beranda.png" width="200"> | <img src="docs/screenshot/detail-barang.png" width="200"> |
+| **Favorit** | **Pesanan** | **Detail Pesanan** | **Ekspor Riwayat** |
+| <img src="docs/screenshot/favorit.png" width="200"> | <img src="docs/screenshot/pesanan.png" width="200"> | <img src="docs/screenshot/detail-pesanan.png" width="200"> | <img src="docs/screenshot/ekspor.png" width="200"> |
+| **Barang Saya** | **Tambah Barang** | **Profil** | |
+| <img src="docs/screenshot/barang-saya.png" width="200"> | <img src="docs/screenshot/form-barang.png" width="200"> | <img src="docs/screenshot/profil.png" width="200"> | |
+
+### Admin
+
+| Kategori | Client |
+|---|---|
+| <img src="docs/screenshot/kategori.png" width="200"> | <img src="docs/screenshot/client.png" width="200"> |
+
+## 8. Progress Mingguan (Weekly Progress)
 
 Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git commit:
 
@@ -55,7 +118,6 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 - **Interceptor & Refresh Token Otomatis** (`31f7f99`): Penempelan access token pada setiap permintaan dan permintaan token baru secara otomatis saat access token kedaluwarsa.
 - **Repositori Autentikasi** (`9c91988`): Repositori register, login, dan logout beserta penanganan galat jaringan dan galat per kolom dari server.
 - **ContainerApp & Kelas Application** (`1b1b3db`): Konfigurasi Retrofit dan OkHttp, serta kelas Application sebagai penyedia dependensi.
-- **Navigasi Dasar** (`ed27bda`): Rute Login, Register, dan Beranda dengan Navigation Compose, serta judul layar di `strings.xml`.
 - **Navigasi Dasar** (`ed27bda`): Rute Login, Register, dan Beranda dengan Navigation Compose, serta judul layar di `strings.xml`.
 - **ViewModel Login & PenyediaViewModel** (`16640e0`): Pengelolaan state dan validasi form login, serta factory penyedia ViewModel.
 - **ViewModel Register** (`53ef8be`): Validasi register sesuai SRS (semua kolom wajib, email valid, nomor HP 10-15 digit, password minimal 8 karakter, konfirmasi password sama).
@@ -106,3 +168,8 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 - **Keterangan Pembayaran** (`09bc409`): Keterangan pembayaran di luar aplikasi ditampilkan di detail barang, dialog pesan, dan detail pesanan, sehingga daftar Pesanan lebih ringkas.
 - **Label Status Berwarna** (`3803854`): Status barang dan pesanan tampil sebagai label pil berwarna, dengan Terjual berwarna merah.
 - **Logo OperKos** (`01fc53e`): Halaman Login dan Register menampilkan logo bulat OperKos di atas judul.
+- **Katalog Grid** (`4dc0ebb`): Beranda menampilkan katalog dua kolom dan memuat ulang data setiap dibuka, serta salinan foto disimpan di folder `operkos_photos`.
+- **Kategori di Form Barang** (`cab4d9f`): Bila kategori gagal dimuat, form menampilkan pesan dan tombol Coba Lagi.
+- **Perbaikan Jam Pesanan** (repo backend `3c96876`): Waktu dari database dibaca sebagai UTC sehingga jam pesanan tampil benar.
+- **Validasi Input Backend** (repo backend `24104ef`): JSON rusak, id terlalu panjang, status akun yang tidak sesuai, dan kategori yang tidak ada dibalas dengan pesan yang jelas.
+- **Tangkapan Layar** (`85fbc45`): Penambahan gambar halaman aplikasi untuk README.
