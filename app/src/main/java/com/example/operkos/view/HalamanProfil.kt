@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 // TAMBAHAN 2: ikon tombol Edit Profil
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -165,6 +166,8 @@ fun HalamanProfil(
                             contentColor = MaterialTheme.colorScheme.error
                         )
                     ) {
+                        Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null)
+                        Spacer(Modifier.width(dimensionResource(R.dimen.padding_small)))
                         Text(stringResource(R.string.tombol_keluar))
                     }
                 }
