@@ -60,6 +60,8 @@ Kebutuhan: Node.js (versi LTS) dan database PostgreSQL (Neon).
    DATABASE_URL=<connection string PostgreSQL>
    JWT_ACCESS_SECRET=<teks acak yang panjang>
    JWT_REFRESH_SECRET=<teks acak lain yang panjang>
+   ADMIN_EMAIL=<email Admin pertama>
+   ADMIN_PASSWORD=<password Admin pertama>
    ~~~
 
 4. Buat akun Admin: `node scripts/seedAdmin.js`
@@ -173,3 +175,10 @@ Berikut adalah linimasa pengembangan proyek OperKos berdasarkan riwayat git comm
 - **Perbaikan Jam Pesanan** (repo backend `3c96876`): Waktu dari database dibaca sebagai UTC sehingga jam pesanan tampil benar.
 - **Validasi Input Backend** (repo backend `24104ef`): JSON rusak, id terlalu panjang, status akun yang tidak sesuai, dan kategori yang tidak ada dibalas dengan pesan yang jelas.
 - **Tangkapan Layar** (`85fbc45`): Penambahan gambar halaman aplikasi untuk README.
+
+### 🗓️ Minggu 3 (29 Desember 2026 - 4 Januari 2027)
+
+- **Pengujian Aplikasi** (30 Desember 2026): Pengujian di emulator untuk login, barang, pesanan, favorit, profil, ekspor riwayat, menu Admin, dan kondisi server mati.
+- **Perbaikan Hapus Kategori** (repo backend `89334fe`): Kategori yang masih dipakai barang ditolak dengan pesan yang jelas di PostgreSQL 18.
+- **Data Admin di Environment Variable** (repo backend `95165ff`): Email dan password Admin pertama dibaca dari `.env` oleh `seedAdmin.js`.
+- **Ikon Tombol Keluar** (`dc3680f`): Tombol Keluar di Profil memakai ikon yang sama dengan halaman Admin.
